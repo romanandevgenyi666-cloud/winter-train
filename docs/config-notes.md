@@ -16,6 +16,8 @@
 | `config/railways-untold/config.toml` | `[features]` `minBranchSpacing` | 150 → **1000** | Просили 2500, но допустимый диапазон 50–1000: значение вне диапазона NeoForge молча сбрасывает на 150. 1000 — максимум |
 | то же | `[features]` `maxActiveHeads` | 15 → 3 | |
 | то же | `[features]` `maxBranchDepth` | 3 → 1 | |
+| то же | `[features]` `structureTargeting` | true → **false** | Фризы: поиск деревень (`VillagePredictor`, блокирующий `getChunk`) — см. `docs/perf-notes.md` |
+| то же | `[events]` `customEvents`, `eventSeparationMinDistance` | false, 500 → **true, 5000** | Станции событиями вдоль пути; определения — `kubejs/data/wintertrain/railwaysuntold/events/` |
 | то же | `[track_clearing]` `horizontalExpansion` | 3 → **4** | Расчистка шире: по 4 блока с каждой стороны пути (диапазон 1–16), меньше нависающих пластов над путями и станциями. `verticalExpansion` оставлен 6 (диапазон 2–32). Влияет и на двойной путь `sideBySideTracks` (у нас выключен): расстояние между путями = horizontalExpansion × 2 |
 | `config/tectonic.json` | см. раздел Tectonic | — | Ниже горы, шире хребты, больше равнин, океаны мельче и реже, холоднее |
 | `kubejs/data/minecraft/worldgen/structure_set/villages.json` | `spacing` / `separation` | 34 / 8 → **64 / 24** (чанки) | Деревень и станций Untold у них примерно в 3,5 раза меньше; генерируется `gen-winter-datapack.sh` |

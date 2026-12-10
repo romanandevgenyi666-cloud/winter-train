@@ -258,6 +258,11 @@ console_wait() {
 # /neoforge tps (средний MSPT за 100 тиков) и /spark tps (макс. тик за 10 с).
 PERF_DIR="$ROOT/perf"
 HISTORY="$PERF_DIR/history.csv"
+# 0 — ноутбук сейчас от батареи (Windows: Win32_Battery.BatteryStatus = 1)
+on_battery() {
+    [[ $IS_WINDOWS -eq 1 ]] || return 1
+    [[ "$(powershell.exe -NoProfile -Command '(Get-CimInstance Win32_Battery -ErrorAction SilentlyContinue | Select-Object -First 1).BatteryStatus' 2>/dev/null | tr -d '\r ')" == 1 ]]
+}
 BENCH_PROFILE=""
 run_bench() {
     local from t0 last end chunks h m s gen cps mspt worst samples commit row prev
@@ -308,10 +313,15 @@ run_bench() {
     # прошлый прогон с теми же условиями (радиус, сид, память)
     prev="$(awk -F, -v r="$BENCH_RADIUS" -v sd="$BENCH_SEED" -v mem="$MEMORY" \
         'NR > 1 && $8 == r && $9 == sd && $10 == mem { p = $3 } END { print p }' "$HISTORY")"
+    BENCH_SUMMARY="Бенчмарк: ${cps} чанков/с (${chunks} чанков за ${gen}с), MSPT ср. ${mspt} мс, худший тик ${worst} мс (замеров: $samples)"
+    # Ноутбук от батареи (режим питания режет CPU) — замер несравним: в историю не пишем
+    if on_battery; then
+        BENCH_SUMMARY+=$'\n'"${YELLOW}[!] Ноутбук работает от батареи — замер НЕСРАВНИМ, в perf/history.csv не записан. Подключите питание и повторите.${RESET}"
+        echo "    $BENCH_SUMMARY"; return 0
+    fi
     row="$(date '+%Y-%m-%d %H:%M'),$commit,$cps,$mspt,$worst,$gen,$chunks,$BENCH_RADIUS,$BENCH_SEED,$MEMORY,$MOD_COUNT,$BENCH_PROFILE"
     echo "$row" >> "$HISTORY"
 
-    BENCH_SUMMARY="Бенчмарк: ${cps} чанков/с (${chunks} чанков за ${gen}с), MSPT ср. ${mspt} мс, худший тик ${worst} мс (замеров: $samples)"
     if [[ -n "$prev" ]]; then
         local diff; diff=$(awk -v p="$prev" -v c="$cps" 'BEGIN { printf "%+.1f", (c - p) / p * 100 }')
         BENCH_SUMMARY+=$'\n'"  прошлый прогон: ${prev} чанков/с → ${diff}%"

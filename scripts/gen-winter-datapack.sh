@@ -61,8 +61,9 @@ while IFS= read -r jar; do
 done < <(find "$SRV/mods" -maxdepth 1 -name '*.jar' | sort)
 
 # 2. Собрать и записать датапак
-rm -rf "$OUT"
+# Всё, кроме рукописной папки kubejs/data/wintertrain/ (её скрипт не трогает)
 mkdir -p "$OUT"
+find "$OUT" -mindepth 1 -maxdepth 1 ! -name wintertrain -exec rm -rf {} +
 perl -MJSON::PP -MFile::Find -MFile::Path=make_path -e '
 use strict; use warnings;
 my ($src, $out, $vspacing, $vsep) = @ARGV; my $villages;
@@ -141,5 +142,6 @@ print "Биом из нескольких модов (взят последни�
 cat > "$OUT/README.md" <<EOF
 Сгенерировано scripts/gen-winter-datapack.sh — не править вручную,
 перезапустите скрипт после изменения модов с биомами.
+Исключение — wintertrain/: она пишется вручную, скрипт её не трогает.
 EOF
 echo "Датапак: $OUT"

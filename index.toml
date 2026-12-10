@@ -2,7 +2,7 @@ hash-format = "sha256"
 
 [[files]]
 file = "config/railways-untold/config.toml"
-hash = "2a2481f41644715ab29fa618b4eba7581c584e18f7a7f47cb4dd92a34c0a4daa"
+hash = "38c6a90c0557410041a33f1f3cf6a6bd20cd495f4a6eb488125cd742b067369c"
 
 [[files]]
 file = "config/sereneseasons/seasons.toml"
@@ -251,6 +251,14 @@ hash = "31796c184f90f4cae639c5bc650a7ca363d887f64ccb5f3ca48dd6d8ba37c270"
 [[files]]
 file = "kubejs/data/minecraft/worldgen/structure_set/villages.json"
 hash = "bcede9b3744d00009a5afc336c62a132234ad257ddf2e1d0c10297f801ecf56a"
+
+[[files]]
+file = "kubejs/data/wintertrain/railwaysuntold/events/small_station.json"
+hash = "aa151959962f8a96012070470b15b06113d2c1cb5b8fae6b97e32c0f8da297cb"
+
+[[files]]
+file = "kubejs/data/wintertrain/railwaysuntold/events/station.json"
+hash = "152c6ee2e9435874ad9904868d6c77be017f7ca7e40cb1daca73b8065c7404a1"
 
 [[files]]
 file = "mods/appleskin.pw.toml"
