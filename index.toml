@@ -2,11 +2,15 @@ hash-format = "sha256"
 
 [[files]]
 file = "config/railways-untold/config.toml"
-hash = "c084f9a745ac53606589a94c85b434db3f107acacea28e7daf90e620a378bb9f"
+hash = "2a2481f41644715ab29fa618b4eba7581c584e18f7a7f47cb4dd92a34c0a4daa"
 
 [[files]]
 file = "config/sereneseasons/seasons.toml"
 hash = "55ffa5e9dde6059524745f315b154ab1499526f4c4a70550fae9354ce0e433be"
+
+[[files]]
+file = "config/tectonic.json"
+hash = "211db11d7a0fa75079d7d0fa9cc574ee6696c6aa4f00b40d020327daf6109d25"
 
 [[files]]
 file = "kubejs/data/c/tags/worldgen/biome/is_cold.json"
@@ -247,6 +251,10 @@ hash = "446d49003521c467b1d3b0ccb6ddcbffe31820ac9c4f73b89bbb36434306579f"
 [[files]]
 file = "kubejs/data/minecraft/worldgen/biome/wooded_badlands.json"
 hash = "f22e841b113446faa9fde4410c2b522a7874ebe3963b3b2363d944f6133c0415"
+
+[[files]]
+file = "kubejs/data/minecraft/worldgen/structure_set/villages.json"
+hash = "bcede9b3744d00009a5afc336c62a132234ad257ddf2e1d0c10297f801ecf56a"
 
 [[files]]
 file = "kubejs/data/terralith/worldgen/biome/alpha_islands.json"
@@ -729,6 +737,11 @@ hash = "be9f3f981dd69822b4a3e5ab6fd677ec69a4e01dcf66c62e239b6ef65f31f0fd"
 metafile = true
 
 [[files]]
+file = "mods/lithium.pw.toml"
+hash = "51e129832b04acd57da470fc41725bad5e101b6a6b1d4901fd8ea7a92b14e13d"
+metafile = true
+
+[[files]]
 file = "mods/lithostitched.pw.toml"
 hash = "c0611d8448bc043f372a008a435e14aa238ba8fca52fd1d79634424576ea9e12"
 metafile = true
@@ -771,6 +784,11 @@ metafile = true
 [[files]]
 file = "mods/sodium.pw.toml"
 hash = "6bc897a30555022634678322b8b27e3405005767c6f30175e27520d276ec9c5d"
+metafile = true
+
+[[files]]
+file = "mods/spark.pw.toml"
+hash = "593fa7b30ab016aa45be07bd6bef3a9f160ed0f24689850d60bf84995d69b843"
 metafile = true
 
 [[files]]

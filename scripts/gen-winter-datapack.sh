@@ -9,6 +9,9 @@
 #   - minecraft:has_structure/village_snowy = все overworld-биомы, кроме
 #     водных (#is_ocean/#is_deep_ocean/#is_river: деревня встала бы на воду);
 #     остальные village_* очищены → везде только снежные деревни.
+#   - structure_set minecraft:villages: spacing/separation (VILLAGE_SPACING,
+#     VILLAGE_SEPARATION; по умолчанию 64/24, в ванили 34/8) — деревни, а с
+#     ними и станции Railways Untold, реже.
 #
 #   scripts/gen-winter-datapack.sh
 #
@@ -24,6 +27,9 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 SRV="$ROOT/test-server"
 OUT="$ROOT/kubejs/data"
 NS_PREFIX="winter"          # только для README; файлы — в пространствах имён биомов
+VILLAGE_SPACING="${VILLAGE_SPACING:-64}"        # в чанках; ваниль 34
+VILLAGE_SEPARATION="${VILLAGE_SEPARATION:-24}"  # ваниль 8, должно быть < spacing
+(( VILLAGE_SEPARATION < VILLAGE_SPACING )) || { echo "VILLAGE_SEPARATION должно быть меньше VILLAGE_SPACING" >&2; exit 2; }
 TAR=/c/Windows/System32/tar.exe
 [[ -x "$TAR" ]] || TAR=tar
 
@@ -43,6 +49,7 @@ extract() {   # extract <jar> <label>
     (cd "$dir" && "$TAR" -xf "$(cygpath -w "$1" 2>/dev/null || echo "$1")" \
         'data/*/worldgen/biome/*' 'data/*/tags/worldgen/biome/*' \
         'data/*/worldgen/multi_noise_biome_source_parameter_list/*' 'data/*/dimension/*' \
+        'data/minecraft/worldgen/structure_set/villages.json' \
         2>/dev/null || true)
     i=$((i + 1))
 }
@@ -58,7 +65,7 @@ rm -rf "$OUT"
 mkdir -p "$OUT"
 perl -MJSON::PP -MFile::Find -MFile::Path=make_path -e '
 use strict; use warnings;
-my ($src, $out) = @ARGV;
+my ($src, $out, $vspacing, $vsep) = @ARGV; my $villages;
 my $json = JSON::PP->new->utf8->canonical->pretty;
 sub slurp { local $/; open my $f, "<:raw", $_[0] or die "$_[0]: $!"; my $s = <$f>; close $f; $s }
 sub burp  { my ($p, $s) = @_; (my $d = $p) =~ s{/[^/]+$}{}; make_path($d); open my $f, ">:raw", $p or die $!; print $f $s; close $f }
@@ -75,6 +82,8 @@ for my $sdir (sort glob("$src/*")) {
             push @conflicts, "$id: $biome_src{$id} -> $label"
                 if exists $biome_src{$id} && $biome_src{$id} !~ /^00\d-/;
             $biome{$id} = $File::Find::name; $biome_src{$id} = $label;
+        } elsif ($rel eq "data/minecraft/worldgen/structure_set/villages.json") {
+            $villages = $File::Find::name;   # последний источник (мод поверх ванили)
         } elsif ($rel =~ m{^data/[^/]+/(?:worldgen/multi_noise_biome_source_parameter_list|dimension)/overworld\.json$}) {
             my $txt = slurp($File::Find::name);
             $listed{$1} = 1 while $txt =~ /"biome"\s*:\s*"([^"]+)"/g;
@@ -113,14 +122,21 @@ burp("$out/minecraft/tags/worldgen/biome/has_structure/village_snowy.json", $tag
 burp("$out/minecraft/tags/worldgen/biome/has_structure/village_$_.json", $tagjson->(JSON::PP::true, []))
     for qw(plains desert savanna taiga);
 
+die "нет structure_set minecraft:villages в источниках\n" unless $villages;
+my $vs = $json->decode(slurp($villages));
+$vs->{placement}{spacing} = $vspacing + 0;
+$vs->{placement}{separation} = $vsep + 0;
+burp("$out/minecraft/worldgen/structure_set/villages.json", $json->encode($vs));
+
 my %byns; $byns{ (split /:/)[0] }++ for @over;
 print "Биомов overworld: ", scalar(@over), " (", join(", ", map { "$_: $byns{$_}" } sort keys %byns), ")\n";
 print "  из них водных (без деревень): ", scalar(@over) - scalar(@land), "\n";
+print "Деревни (minecraft:villages): spacing $vspacing, separation $vsep\n";
 my @other = grep { my $x = $_; !grep { $_ eq $x } @over } sort keys %biome;
 print "Не overworld (не трогаем): ", scalar(@other), " — ", join(", ", @other), "\n";
 print "В тегах overworld, но без JSON (пропущены): @missing\n" if @missing;
 print "Биом из нескольких модов (взят последний): $_\n" for @conflicts;
-' "$WORK/src" "$OUT"
+' "$WORK/src" "$OUT" "$VILLAGE_SPACING" "$VILLAGE_SEPARATION"
 
 cat > "$OUT/README.md" <<EOF
 Сгенерировано scripts/gen-winter-datapack.sh — не править вручную,

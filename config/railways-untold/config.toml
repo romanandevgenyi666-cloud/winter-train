@@ -3,7 +3,7 @@
 	#Number of blocks to clear horizontally on each side of the track.
 	# Default: 3
 	# Range: 1 ~ 16
-	horizontalExpansion = 3
+	horizontalExpansion = 4
 	#
 	#Number of blocks to clear vertically above the track.
 	# Default: 6
