@@ -2,7 +2,7 @@ hash-format = "sha256"
 
 [[files]]
 file = "config/railways-untold/config.toml"
-hash = "2a2481f41644715ab29fa618b4eba7581c584e18f7a7f47cb4dd92a34c0a4daa"
+hash = "38c6a90c0557410041a33f1f3cf6a6bd20cd495f4a6eb488125cd742b067369c"
 
 [[files]]
 file = "config/sereneseasons/seasons.toml"
@@ -635,6 +635,14 @@ hash = "c4432cedca989bff10351d40c8e18b2bbe41e523fd16cdde89abc909162853e7"
 [[files]]
 file = "kubejs/data/terralith/worldgen/biome/yosemite_lowlands.json"
 hash = "9af173d4e40fa17b836417eb46300701ba2208da21475efb6d9d66f47ad919e0"
+
+[[files]]
+file = "kubejs/data/wintertrain/railwaysuntold/events/small_station.json"
+hash = "aa151959962f8a96012070470b15b06113d2c1cb5b8fae6b97e32c0f8da297cb"
+
+[[files]]
+file = "kubejs/data/wintertrain/railwaysuntold/events/station.json"
+hash = "152c6ee2e9435874ad9904868d6c77be017f7ca7e40cb1daca73b8065c7404a1"
 
 [[files]]
 file = "mods/appleskin.pw.toml"

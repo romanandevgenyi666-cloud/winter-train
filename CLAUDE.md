@@ -46,7 +46,9 @@
 - **Датапак «вечная зима»** (`kubejs/data/`) генерируется
   `scripts/gen-winter-datapack.sh` из jar в `test-server/mods` — после
   добавления/обновления модов с биомами: `scripts/test-server.sh` →
-  `scripts/gen-winter-datapack.sh` → `pack-tester`. Вручную не править.
+  `scripts/gen-winter-datapack.sh` → `pack-tester`. Вручную не править —
+  кроме `kubejs/data/wintertrain/` (рукописные данные, например события-станции
+  Railways Untold; генератор эту папку не трогает).
 - Terralith закреплён (`pin`) на 2.6.2 NeoForge: без pin packwiz выбирает
   старую 2.5.8. Моды генерации (Terralith, Tectonic) нельзя менять/добавлять
   в уже сгенерированный мир — только новый мир.

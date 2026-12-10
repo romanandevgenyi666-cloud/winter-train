@@ -1,12 +1,12 @@
 name = "Winter Train"
 author = "Yevgeniy & friends"
-version = "0.1.0"
+version = "0.1.2"
 pack-format = "packwiz:1.1.0"
 
 [index]
 file = "index.toml"
 hash-format = "sha256"
-hash = "3d9821913d72c1b051899d67f5fb25ad382fd56b4da5bf99221c8e5cbb552252"
+hash = "b16733984a24cdd38c43a20241bddb7449e825688e6bc4985029de8f7828f8ea"
 
 [versions]
 minecraft = "1.21.1"

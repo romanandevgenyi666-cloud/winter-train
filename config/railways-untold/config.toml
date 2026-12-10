@@ -58,7 +58,7 @@
 	#Whether tracks should seek out and path toward structures for station placement.
 	#Which structures are targeted is configured via biome settings data packs (structure_target_tags).
 	#When disabled, tracks will not target any structures regardless of data pack settings.
-	structureTargeting = true
+	structureTargeting = false
 	#
 	#Whether tracks should avoid obstacles by turning.
 	#When enabled, tracks will curve around structures, terrain obstacles, and other hazards.
@@ -251,13 +251,13 @@
 [events]
 	#Enable placing custom event schematics along tracks.
 	#Requires valid .nbt files in config/railways-untold/events/
-	customEvents = false
+	customEvents = true
 	#
 	#Minimum distance in blocks between events.
 	#After placing an event, the track must travel this far before another can appear.
 	# Default: 500
 	# Range: 100 ~ 5000
-	eventSeparationMinDistance = 500
+	eventSeparationMinDistance = 5000
 	#
 	#Chance (percent) of placing an event once minimum distance is met.
 	#Checked each track segment after the minimum distance requirement.
