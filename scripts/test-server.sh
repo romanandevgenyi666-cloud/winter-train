@@ -61,6 +61,7 @@ kill_tree() {
 SERVE_PID=""
 JAVA_PID=""
 cleanup() {
+    [[ -n "$JAVA_PID" ]] && touch "$SERVER_DIR/.feeder-quit" 2>/dev/null
     kill_tree "$SERVE_PID"
     if [[ -n "$JAVA_PID" ]] && kill -0 "$JAVA_PID" 2>/dev/null; then kill_tree "$JAVA_PID"; fi
 }
@@ -143,13 +144,16 @@ else ARGS_FILE="libraries/net/neoforged/neoforge/$NEO_VERSION/unix_args.txt"; fi
 
 START_MARK="$SERVER_DIR/.run-start"
 touch "$START_MARK"
-rm -f logs/latest.log stopflag
+rm -f logs/latest.log stopflag .feeder-quit
 CONSOLE="$SERVER_DIR/console.out"
 
 step "Запуск сервера (таймаут ${TIMEOUT}с)"
 RUN_START=$SECONDS
-# stdin сервера — цикл, который отправит "stop", когда появится stopflag.
-( while [[ ! -f stopflag ]]; do sleep 1; done; echo stop; sleep "$STOP_TIMEOUT" ) \
+# stdin сервера: шлёт "stop" при появлении stopflag и держит stdin открытым,
+# пока скрипт не создаст .feeder-quit (иначе wait ждал бы его вечно).
+( while [[ ! -f stopflag && ! -f .feeder-quit ]]; do sleep 1; done
+  [[ -f stopflag ]] && echo stop
+  while [[ ! -f .feeder-quit ]]; do sleep 1; done ) \
     | java @user_jvm_args.txt "@$ARGS_FILE" nogui > "$CONSOLE" 2>&1 &
 JAVA_PID=$!
 
@@ -178,9 +182,10 @@ else
     [[ $STATUS == timeout ]] && warn "Нет строки \"Done (\" за ${TIMEOUT}с — убиваю процесс"
     kill_tree "$JAVA_PID"
 fi
+touch .feeder-quit
 wait "$JAVA_PID" 2>/dev/null
 JAVA_PID=""
-rm -f stopflag
+rm -f stopflag .feeder-quit
 
 # ---------------------------------------------------------------- 4. Разбор логов
 step "Разбор логов"
@@ -191,7 +196,7 @@ REPORT=""
 
 section() {   # section "Заголовок" "regex" [fatal=1]
     local title="$1" re="$2" fatal="${3:-1}" hits
-    hits="$(grep -E -- "$re" "$LOG" "$CONSOLE" 2>/dev/null | sed 's/^[^:]*://' | sort -u | head -15)"
+    hits="$(grep -E -- "$re" "$LOG" "$CONSOLE" 2>/dev/null | sed -E 's/^[^:]*://; s/^\[[^]]*\] \[[^]]*\] \[[^]]*\]: //; s/^[[:space:]]+//' | sort -u | head -15)"
     if [[ -n "$hits" ]]; then
         local n; n=$(printf '%s\n' "$hits" | wc -l)
         if [[ "$fatal" == 1 ]]; then FAIL=1; REPORT+="${RED}✗ $title ($n):${RESET}"$'\n'
@@ -230,7 +235,7 @@ fi
 
 case "$STATUS" in
     exited)  FAIL=1; REPORT+="${RED}✗ Сервер завершился до \"Done (\"${RESET}"$'\n'
-             REPORT+="$(tail -15 "$CONSOLE" | cut -c1-300 | sed 's/^/    /')"$'\n' ;;
+             REPORT+="$(grep -v -E '^[[:space:]]+(at |\.\.\. [0-9]+ more)' "$CONSOLE" | tail -12 | cut -c1-300 | sed 's/^/    /')"$'\n' ;;
     timeout) FAIL=1; REPORT+="${RED}✗ Таймаут ${TIMEOUT}с без \"Done (\"${RESET}"$'\n' ;;
 esac
 
