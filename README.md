@@ -1,5 +1,7 @@
 # Winter Train ❄🚂 — эксперимент A: Create: Transcontinental
 
+**[Что нового](CHANGELOG.md)** · **[Что сейчас тестируем](TESTING.md)**
+
 > **Экспериментальная ветка `exp/transcontinental`** (версия 0.2.0-expA).
 > Отличие от основной сборки: пути генерирует **Create: Transcontinental**
 > (+ библиотека Architectury API) вместо Railways Untold. Terralith, Tectonic

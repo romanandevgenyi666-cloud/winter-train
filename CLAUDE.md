@@ -145,17 +145,29 @@ packwiz-installer (через временный `packwiz serve` на порту
 Как выпустить новую версию:
 
 1. Изменения в `master` закоммичены, `pack-tester` — ПРОШЁЛ.
+   **Перед каждым тегом:** обновить `CHANGELOG.md` (раздел `## X.Y.Z — дата`,
+   3–6 пунктов простым языком для игрока, без имён классов и конфигов) и
+   `TESTING.md` («Что проверить в версии X.Y.Z»: 2–5 задач — что сделать в
+   игре, на что смотреть, что прислать), **показать текст пользователю и
+   пушить тег только после его согласия**. Без раздела версии в CHANGELOG.md
+   релиз упадёт (`scripts/release-notes.sh`). В ветках `exp/*` — свои
+   CHANGELOG.md и TESTING.md под задачу эксперимента.
 2. Поднять `version` в `pack.toml` (`0.1.0` → `0.1.1` — правки конфигов и
    модов без нового мира; `0.2.0` — нужен новый мир или крупная пачка модов),
    `./tools/packwiz.exe refresh`, коммит «Версия X.Y.Z».
 3. `git push origin master && git tag vX.Y.Z && git push origin vX.Y.Z`.
 4. Actions (`Release`) проверит, что тег = `version` и `index.toml` актуален,
+   соберёт описание релиза (раздел версии из CHANGELOG.md + весь TESTING.md),
    соберёт `WinterTrain-X.Y.Z.mrpack`, `WinterTrain-Prism-X.Y.Z.zip`,
-   `WinterTrain-updater.zip`, передвинет `release` на тег и создаст релиз со
-   списком коммитов. Следить: `gh run watch` / `gh release view vX.Y.Z`.
-5. Если нужен новый мир — написать об этом в описании релиза
-   (`gh release edit vX.Y.Z --notes-file ...`) и друзьям.
+   `WinterTrain-updater.zip`, передвинет `release` на тег и создаст релиз с
+   этим описанием. Следить: `gh run watch` / `gh release view vX.Y.Z`.
+5. Если нужен новый мир — написать об этом в разделе версии CHANGELOG.md
+   (до тега) и друзьям.
 
+Обновить описание уже выпущенного релиза:
+`scripts/release-notes.sh X.Y.Z > notes.md && gh release edit vX.Y.Z --notes-file notes.md`.
+Экспериментальная ветка: файл `release/channel` с её именем → релиз prerelease,
+инстанс и updater обновляются из этой ветки, `release` не трогается.
 Проверить сборку файлов без релиза: `gh workflow run Release` (только
 артефакт, `release` не трогает). Откатить друзей на прошлую версию:
 `git push --force origin vX.Y.Z^{commit}:refs/heads/release`.
