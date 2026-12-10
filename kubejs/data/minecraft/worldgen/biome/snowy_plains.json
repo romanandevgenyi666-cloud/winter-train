@@ -9,15 +9,15 @@
    "creature_spawn_probability" : 0.07,
    "downfall" : 0.5,
    "effects" : {
-      "fog_color" : 14145761,
+      "fog_color" : 12638463,
       "mood_sound" : {
          "block_search_extent" : 8,
          "offset" : 2,
          "sound" : "minecraft:ambient.cave",
          "tick_delay" : 6000
       },
-      "sky_color" : 10858685,
-      "water_color" : 3750089,
+      "sky_color" : 8364543,
+      "water_color" : 4159204,
       "water_fog_color" : 329011
    },
    "features" : [
@@ -82,10 +82,7 @@
          "minecraft:patch_pumpkin"
       ],
       [
-         "minecraft:freeze_top_layer",
-         "terralith:snowy/layer/first",
-         "terralith:snowy/layer/second",
-         "terralith:snowy/layer/third"
+         "minecraft:freeze_top_layer"
       ]
    ],
    "has_precipitation" : true,

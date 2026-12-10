@@ -1,12 +1,12 @@
-name = "Winter Train"
+name = "Winter Train (эксп. B — ванильный рельеф)"
 author = "Yevgeniy & friends"
-version = "0.1.0"
+version = "0.2.0-expB"
 pack-format = "packwiz:1.1.0"
 
 [index]
 file = "index.toml"
 hash-format = "sha256"
-hash = "3d9821913d72c1b051899d67f5fb25ad382fd56b4da5bf99221c8e5cbb552252"
+hash = "719e11e248bccb9c538172e830f238b4985abd4d2fb31d38b03346f802b31b75"
 
 [versions]
 minecraft = "1.21.1"

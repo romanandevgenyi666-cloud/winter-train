@@ -26,10 +26,7 @@
       "water_fog_color" : 329011
    },
    "features" : [
-      [
-         "terralith:canyon/cliff/grass_upper",
-         "terralith:canyon/cliff/grass_lower"
-      ],
+      [],
       [
          "minecraft:lake_lava_underground",
          "minecraft:lake_lava_surface"
@@ -113,14 +110,14 @@
             "weight" : 1
          },
          {
-            "maxCount" : 3,
-            "minCount" : 1,
+            "maxCount" : 6,
+            "minCount" : 2,
             "type" : "minecraft:rabbit",
             "weight" : 2
          },
          {
-            "maxCount" : 2,
-            "minCount" : 1,
+            "maxCount" : 4,
+            "minCount" : 2,
             "type" : "minecraft:sheep",
             "weight" : 2
          }

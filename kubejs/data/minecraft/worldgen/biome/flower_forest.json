@@ -19,7 +19,7 @@
          "max_delay" : 24000,
          "min_delay" : 12000,
          "replace_current_music" : false,
-         "sound" : "minecraft:music.overworld.forest"
+         "sound" : "minecraft:music.overworld.flower_forest"
       },
       "sky_color" : 7972607,
       "water_color" : 4159204,
@@ -39,9 +39,7 @@
          "minecraft:monster_room_deep"
       ],
       [],
-      [
-         "terralith:birch/disk_stone"
-      ],
+      [],
       [
          "minecraft:ore_dirt",
          "minecraft:ore_gravel",
@@ -81,8 +79,7 @@
       [
          "minecraft:glow_lichen",
          "minecraft:flower_forest_flowers",
-         "terralith:forest/vanilla/trees_flower",
-         "terralith:forest/vanilla/flowers",
+         "minecraft:trees_flower_forest",
          "minecraft:flower_flower_forest",
          "minecraft:patch_grass_badlands",
          "minecraft:brown_mushroom_normal",

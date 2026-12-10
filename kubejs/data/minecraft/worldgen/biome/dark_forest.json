@@ -23,13 +23,11 @@
          "sound" : "minecraft:music.overworld.forest"
       },
       "sky_color" : 7972607,
-      "water_color" : 6722436,
+      "water_color" : 4159204,
       "water_fog_color" : 329011
    },
    "features" : [
-      [
-         "terralith:taiga/mega/boulders"
-      ],
+      [],
       [
          "minecraft:lake_lava_underground",
          "minecraft:lake_lava_surface"
@@ -69,7 +67,10 @@
          "minecraft:ore_lapis",
          "minecraft:ore_lapis_buried",
          "minecraft:ore_copper",
-         "minecraft:underwater_magma"
+         "minecraft:underwater_magma",
+         "minecraft:disk_sand",
+         "minecraft:disk_clay",
+         "minecraft:disk_gravel"
       ],
       [],
       [
@@ -77,13 +78,6 @@
          "minecraft:spring_lava"
       ],
       [
-         "terralith:dark/patch_mushroom",
-         "terralith:dark/grass",
-         "terralith:dark/disk_podzol",
-         "terralith:dark/disk_mud",
-         "terralith:dark/trees",
-         "terralith:dark/lichen",
-         "terralith:dark/lichen_log",
          "minecraft:glow_lichen",
          "minecraft:dark_forest_vegetation",
          "minecraft:forest_flowers",
@@ -92,8 +86,7 @@
          "minecraft:brown_mushroom_normal",
          "minecraft:red_mushroom_normal",
          "minecraft:patch_sugar_cane",
-         "minecraft:patch_pumpkin",
-         "minecraft:patch_berry_common"
+         "minecraft:patch_pumpkin"
       ],
       [
          "minecraft:freeze_top_layer"
@@ -113,26 +106,26 @@
       "axolotls" : [],
       "creature" : [
          {
-            "maxCount" : 2,
-            "minCount" : 2,
+            "maxCount" : 4,
+            "minCount" : 4,
             "type" : "minecraft:sheep",
             "weight" : 12
          },
          {
-            "maxCount" : 2,
-            "minCount" : 2,
+            "maxCount" : 4,
+            "minCount" : 4,
             "type" : "minecraft:pig",
             "weight" : 10
          },
          {
-            "maxCount" : 2,
-            "minCount" : 2,
+            "maxCount" : 4,
+            "minCount" : 4,
             "type" : "minecraft:chicken",
             "weight" : 10
          },
          {
-            "maxCount" : 2,
-            "minCount" : 2,
+            "maxCount" : 4,
+            "minCount" : 4,
             "type" : "minecraft:cow",
             "weight" : 8
          }

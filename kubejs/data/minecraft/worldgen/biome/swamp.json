@@ -8,7 +8,7 @@
    },
    "downfall" : 0.9,
    "effects" : {
-      "fog_color" : 10660776,
+      "fog_color" : 12638463,
       "foliage_color" : 6975545,
       "grass_color_modifier" : "swamp",
       "mood_sound" : {
@@ -23,7 +23,7 @@
          "replace_current_music" : false,
          "sound" : "minecraft:music.overworld.swamp"
       },
-      "sky_color" : 10599601,
+      "sky_color" : 7907327,
       "water_color" : 6388580,
       "water_fog_color" : 2302743
    },
@@ -80,9 +80,7 @@
       ],
       [
          "minecraft:glow_lichen",
-         "terralith:swamp/vanilla/water_decor",
-         "terralith:swamp/vanilla/trees",
-         "terralith:swamp/vanilla/old_trees",
+         "minecraft:trees_swamp",
          "minecraft:flower_swamp",
          "minecraft:patch_grass_normal",
          "minecraft:patch_dead_bush",
@@ -113,32 +111,32 @@
       "axolotls" : [],
       "creature" : [
          {
-            "maxCount" : 2,
-            "minCount" : 2,
+            "maxCount" : 4,
+            "minCount" : 4,
             "type" : "minecraft:sheep",
             "weight" : 12
          },
          {
-            "maxCount" : 2,
-            "minCount" : 2,
+            "maxCount" : 4,
+            "minCount" : 4,
             "type" : "minecraft:pig",
             "weight" : 10
          },
          {
-            "maxCount" : 2,
-            "minCount" : 2,
+            "maxCount" : 4,
+            "minCount" : 4,
             "type" : "minecraft:chicken",
             "weight" : 10
          },
          {
-            "maxCount" : 2,
-            "minCount" : 2,
+            "maxCount" : 4,
+            "minCount" : 4,
             "type" : "minecraft:cow",
             "weight" : 8
          },
          {
-            "maxCount" : 2,
-            "minCount" : 1,
+            "maxCount" : 5,
+            "minCount" : 2,
             "type" : "minecraft:frog",
             "weight" : 10
          }
@@ -172,12 +170,6 @@
          {
             "maxCount" : 4,
             "minCount" : 4,
-            "type" : "minecraft:bogged",
-            "weight" : 30
-         },
-         {
-            "maxCount" : 4,
-            "minCount" : 4,
             "type" : "minecraft:creeper",
             "weight" : 100
          },
@@ -204,6 +196,12 @@
             "minCount" : 1,
             "type" : "minecraft:slime",
             "weight" : 1
+         },
+         {
+            "maxCount" : 4,
+            "minCount" : 4,
+            "type" : "minecraft:bogged",
+            "weight" : 30
          }
       ],
       "underground_water_creature" : [

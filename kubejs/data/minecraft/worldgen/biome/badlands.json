@@ -6,9 +6,10 @@
          "minecraft:canyon"
       ]
    },
+   "creature_spawn_probability" : 0.03,
    "downfall" : 0,
    "effects" : {
-      "fog_color" : 14866371,
+      "fog_color" : 12638463,
       "foliage_color" : 10387789,
       "grass_color" : 9470285,
       "mood_sound" : {
@@ -23,7 +24,7 @@
          "replace_current_music" : false,
          "sound" : "minecraft:music.overworld.badlands"
       },
-      "sky_color" : 14865331,
+      "sky_color" : 7254527,
       "water_color" : 4159204,
       "water_fog_color" : 329011
    },
@@ -110,7 +111,7 @@
             "maxCount" : 2,
             "minCount" : 1,
             "type" : "minecraft:armadillo",
-            "weight" : 1
+            "weight" : 6
          }
       ],
       "misc" : [],

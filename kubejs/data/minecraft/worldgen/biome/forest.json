@@ -39,9 +39,7 @@
          "minecraft:monster_room_deep"
       ],
       [],
-      [
-         "terralith:birch/disk_stone"
-      ],
+      [],
       [
          "minecraft:ore_dirt",
          "minecraft:ore_gravel",
@@ -81,8 +79,7 @@
       [
          "minecraft:glow_lichen",
          "minecraft:forest_flowers",
-         "terralith:forest/vanilla/trees",
-         "terralith:forest/vanilla/flowers",
+         "minecraft:trees_birch_and_oak",
          "minecraft:flower_default",
          "minecraft:patch_grass_forest",
          "minecraft:brown_mushroom_normal",
@@ -135,7 +132,7 @@
             "maxCount" : 4,
             "minCount" : 4,
             "type" : "minecraft:wolf",
-            "weight" : 8
+            "weight" : 5
          }
       ],
       "misc" : [],

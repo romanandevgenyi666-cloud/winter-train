@@ -8,21 +8,25 @@
    },
    "downfall" : 0,
    "effects" : {
-      "fog_color" : 13494015,
+      "fog_color" : 12638463,
       "mood_sound" : {
          "block_search_extent" : 8,
          "offset" : 2,
          "sound" : "minecraft:ambient.cave",
          "tick_delay" : 6000
       },
-      "sky_color" : 11653631,
-      "water_color" : 7856375,
+      "music" : {
+         "max_delay" : 24000,
+         "min_delay" : 12000,
+         "replace_current_music" : false,
+         "sound" : "minecraft:music.overworld.desert"
+      },
+      "sky_color" : 7254527,
+      "water_color" : 4159204,
       "water_fog_color" : 329011
    },
    "features" : [
-      [
-         "terralith:desert/sandstone"
-      ],
+      [],
       [
          "minecraft:lake_lava_underground",
          "minecraft:lake_lava_surface"
@@ -109,12 +113,6 @@
             "minCount" : 2,
             "type" : "minecraft:rabbit",
             "weight" : 4
-         },
-         {
-            "maxCount" : 1,
-            "minCount" : 1,
-            "type" : "minecraft:camel",
-            "weight" : 1
          }
       ],
       "misc" : [],

@@ -8,21 +8,19 @@
    },
    "downfall" : 0,
    "effects" : {
-      "fog_color" : 13494015,
+      "fog_color" : 12638463,
       "mood_sound" : {
          "block_search_extent" : 8,
          "offset" : 2,
          "sound" : "minecraft:ambient.cave",
          "tick_delay" : 6000
       },
-      "sky_color" : 11653631,
+      "sky_color" : 7254527,
       "water_color" : 4159204,
       "water_fog_color" : 329011
    },
    "features" : [
-      [
-         "terralith:savanna/badlands/grass_reg"
-      ],
+      [],
       [
          "minecraft:lake_lava_underground",
          "minecraft:lake_lava_surface"
@@ -73,7 +71,6 @@
          "minecraft:spring_lava"
       ],
       [
-         "terralith:savanna/baobabs",
          "minecraft:glow_lichen",
          "minecraft:patch_tall_grass",
          "minecraft:trees_savanna",
@@ -126,8 +123,8 @@
             "weight" : 8
          },
          {
-            "maxCount" : 3,
-            "minCount" : 1,
+            "maxCount" : 6,
+            "minCount" : 2,
             "type" : "minecraft:horse",
             "weight" : 1
          },
@@ -138,22 +135,22 @@
             "weight" : 1
          },
          {
-            "maxCount" : 2,
-            "minCount" : 2,
-            "type" : "minecraft:llama",
-            "weight" : 8
-         },
-         {
             "maxCount" : 3,
             "minCount" : 2,
             "type" : "minecraft:armadillo",
-            "weight" : 3
+            "weight" : 10
          },
          {
             "maxCount" : 4,
             "minCount" : 4,
+            "type" : "minecraft:llama",
+            "weight" : 8
+         },
+         {
+            "maxCount" : 8,
+            "minCount" : 4,
             "type" : "minecraft:wolf",
-            "weight" : 5
+            "weight" : 8
          }
       ],
       "misc" : [],

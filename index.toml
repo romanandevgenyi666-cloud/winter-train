@@ -9,16 +9,12 @@ file = "config/sereneseasons/seasons.toml"
 hash = "55ffa5e9dde6059524745f315b154ab1499526f4c4a70550fae9354ce0e433be"
 
 [[files]]
-file = "config/tectonic.json"
-hash = "211db11d7a0fa75079d7d0fa9cc574ee6696c6aa4f00b40d020327daf6109d25"
-
-[[files]]
 file = "kubejs/data/c/tags/worldgen/biome/is_cold.json"
-hash = "1e5a996e45a25a5bef324b610d2f98c92a70d572a968f4c82a252a8aa66cb184"
+hash = "a65131979d21f131dfbe260388cb049bbe782178fad56b7756e81f7ee0b6e24b"
 
 [[files]]
 file = "kubejs/data/c/tags/worldgen/biome/is_snowy.json"
-hash = "1e5a996e45a25a5bef324b610d2f98c92a70d572a968f4c82a252a8aa66cb184"
+hash = "a65131979d21f131dfbe260388cb049bbe782178fad56b7756e81f7ee0b6e24b"
 
 [[files]]
 file = "kubejs/data/minecraft/tags/worldgen/biome/has_structure/village_desert.json"
@@ -34,7 +30,7 @@ hash = "14af6b0ecdba5a323540fa61a086bb7a685cb56c5a25554117c96d019ef2b528"
 
 [[files]]
 file = "kubejs/data/minecraft/tags/worldgen/biome/has_structure/village_snowy.json"
-hash = "6b2e64429952d0adfcf46bd80f54d69e7ddac172cb285061636c434688c6e75f"
+hash = "bd386e1026e37e3e09f9f84ce50173c6d4e219a0dd1bf0c2e813156b79995fdb"
 
 [[files]]
 file = "kubejs/data/minecraft/tags/worldgen/biome/has_structure/village_taiga.json"
@@ -42,7 +38,7 @@ hash = "14af6b0ecdba5a323540fa61a086bb7a685cb56c5a25554117c96d019ef2b528"
 
 [[files]]
 file = "kubejs/data/minecraft/worldgen/biome/badlands.json"
-hash = "5eb6a8972a705b0caed649106f1790dd47b56c62dd03b57de65723cafd5fe961"
+hash = "ff4c45a2d98f087e550324a48f3fb86a164583dab6e33c4b2b10b56dd627a6d2"
 
 [[files]]
 file = "kubejs/data/minecraft/worldgen/biome/bamboo_jungle.json"
@@ -54,11 +50,11 @@ hash = "188b33f1085b2e90d362f9d659cc7bb9858ebf04fa9a843c2058a38683d9e2a9"
 
 [[files]]
 file = "kubejs/data/minecraft/worldgen/biome/birch_forest.json"
-hash = "4df137926604c0b772424596f6d8f8093a72588062c6ab3a56d653c25ee64f8c"
+hash = "43cc6e85cf6c30eb76ddfa1075082de5b7d2dcbfc0ac29a7d8eb8bf9a3a70ace"
 
 [[files]]
 file = "kubejs/data/minecraft/worldgen/biome/cherry_grove.json"
-hash = "366b8a41d526eddf50fe0e7e6159f39b66372524fd222f8f00d6fc42d2db0fac"
+hash = "a5bce5ec32920ba5b5570546a376fe4c327475df6028c4b052fbcbb48d466d6e"
 
 [[files]]
 file = "kubejs/data/minecraft/worldgen/biome/cold_ocean.json"
@@ -66,7 +62,7 @@ hash = "6aab45b0224b14e020a7718698ea409ef256876814d5ee29fe6e11210ea43f7e"
 
 [[files]]
 file = "kubejs/data/minecraft/worldgen/biome/dark_forest.json"
-hash = "28b0cf96d0dbb771668efc8e93951534b9f28b4084dcba55c8ed82ab10a4ebcc"
+hash = "8b816fd8624b2f9b419d8eb71132db7ae42fe7322292b4392e81893250c699b7"
 
 [[files]]
 file = "kubejs/data/minecraft/worldgen/biome/deep_cold_ocean.json"
@@ -78,7 +74,7 @@ hash = "c1496a7415f7f8a6c9d0469d17bc816071f80e9f1933aee515d95db8d50e7502"
 
 [[files]]
 file = "kubejs/data/minecraft/worldgen/biome/deep_frozen_ocean.json"
-hash = "ca36e677c760569db1be25d1e44a7cd9243ba4bb5cba711a6fb614edef8e76f7"
+hash = "3208c74ff0e9326420aa337f5fb427775c5d4be0f330961a62f25fbe0bb10a37"
 
 [[files]]
 file = "kubejs/data/minecraft/worldgen/biome/deep_lukewarm_ocean.json"
@@ -90,51 +86,51 @@ hash = "06d51eb5301712d89f2a750b178b65e0b60fbf3cce05bde5bd457fc137ccc5b1"
 
 [[files]]
 file = "kubejs/data/minecraft/worldgen/biome/desert.json"
-hash = "da3299e1f30df5bd5f2204eadc180a84141b80997f5da52c9cb93dc74c0e8564"
+hash = "3fe4b7a0628164f20b1f0147093c2da5ee349a26d4ce7c1a3792b8fe25c2151a"
 
 [[files]]
 file = "kubejs/data/minecraft/worldgen/biome/dripstone_caves.json"
-hash = "abfccf62444b09e872d037aac03911261c5daa0f11ed47ca0b5b33562d0d1d51"
+hash = "0adfee2f6db99ba351902c7fdb3c26c78ee74c4411fa252c5f748c6fb933e6d4"
 
 [[files]]
 file = "kubejs/data/minecraft/worldgen/biome/eroded_badlands.json"
-hash = "5eb6a8972a705b0caed649106f1790dd47b56c62dd03b57de65723cafd5fe961"
+hash = "ff4c45a2d98f087e550324a48f3fb86a164583dab6e33c4b2b10b56dd627a6d2"
 
 [[files]]
 file = "kubejs/data/minecraft/worldgen/biome/flower_forest.json"
-hash = "6c82c8bf4ecc025fab3b79004523d6f41b357f45dfa76429d5553cd3d95b9dc9"
+hash = "1de6562dc22307fc1840e741466f75c71eac005a8dd328124cb833e513c7156c"
 
 [[files]]
 file = "kubejs/data/minecraft/worldgen/biome/forest.json"
-hash = "565e8af242e36f9fb4018a03c26caa5c29ff35195dc668870dbbace80c84c377"
+hash = "f41ad4a721d05592bc2b2a02fec03b7f968291d12a34be511a48b9ce773429bf"
 
 [[files]]
 file = "kubejs/data/minecraft/worldgen/biome/frozen_ocean.json"
-hash = "ca36e677c760569db1be25d1e44a7cd9243ba4bb5cba711a6fb614edef8e76f7"
+hash = "4352a758a954c474ef8d0708487853f2f0d4eb73eaaa08f22c6a9583ea3348fe"
 
 [[files]]
 file = "kubejs/data/minecraft/worldgen/biome/frozen_peaks.json"
-hash = "409dd1cff0b3b12c73746a8d6075726d6037d0a63b3a65d01f8a3e57c208fa3d"
+hash = "e8410e105d59f21583e19024f78ee4dcfef39a706f414efd3eb39ab384eb15c4"
 
 [[files]]
 file = "kubejs/data/minecraft/worldgen/biome/frozen_river.json"
-hash = "17705d1b38f248deea2d31e4e503d6fecf2d1eb24083d4b1d664f54de56b6019"
+hash = "978a3bc095009b6ec0c649080bca6e3430ab37f6e805cb6b996a024cdecbc387"
 
 [[files]]
 file = "kubejs/data/minecraft/worldgen/biome/grove.json"
-hash = "ee108c584f900fe15d40664907ba55023acde002cef18e468bacb5118f99be46"
+hash = "bdc317fda9329468ca591b8d253a060848bb1f78a6b1d1ff6f16dfb73a27efcc"
 
 [[files]]
 file = "kubejs/data/minecraft/worldgen/biome/ice_spikes.json"
-hash = "96a4716310e2a36c91e93e311bd7364d8837560b3f9d6d9ede507b9d6612998a"
+hash = "2113dcc2c8901053405ac8ce0eb0b1d0dd9d11fc707ac4dc484dce72352d4486"
 
 [[files]]
 file = "kubejs/data/minecraft/worldgen/biome/jagged_peaks.json"
-hash = "f0c6d67d69839b54e77cddbd514f89873c9f6c71001d69d21a81ca8984c19077"
+hash = "4c9445d6dc5d292c698575397456a2458a9299bf654d90eed2ec788cf2b5e6e4"
 
 [[files]]
 file = "kubejs/data/minecraft/worldgen/biome/jungle.json"
-hash = "4e8dad9975076af83e1cc979ceca9f22436ee90c262cc4fd689ea8507b0b6755"
+hash = "dc5f0e6cfa2ebdda86a8f0544040a80a1567781cc6e3d85420573862e98f96b0"
 
 [[files]]
 file = "kubejs/data/minecraft/worldgen/biome/lukewarm_ocean.json"
@@ -142,7 +138,7 @@ hash = "766a96108c53d367fae28426bbedc01c85da3a14b8ef7bca504c87b4d1f2c4b9"
 
 [[files]]
 file = "kubejs/data/minecraft/worldgen/biome/lush_caves.json"
-hash = "bbf9ea22d012fa2d64845ae14650d0eac3efa536f9fe25d5851ea64c444206dd"
+hash = "0e9daded23f602c582960496f1f5404e96dfcaf1ff71099cde6e898a0122e2ea"
 
 [[files]]
 file = "kubejs/data/minecraft/worldgen/biome/mangrove_swamp.json"
@@ -150,11 +146,11 @@ hash = "3bcb84ec789d6288457ff75f8ddb2a95079b3bf98d6dc2f7cb3969224a93c785"
 
 [[files]]
 file = "kubejs/data/minecraft/worldgen/biome/meadow.json"
-hash = "f0c4a3e58f2761bb1e8f9b77e3cfffbd690274ec647501e01fd69993eb7cc03d"
+hash = "daf9f9f4a71619305cae99fdd9ed14e4c773b513dbf17d70973d3de9fac17354"
 
 [[files]]
 file = "kubejs/data/minecraft/worldgen/biome/mushroom_fields.json"
-hash = "4522b2e9d9260ebdd30ac4fd25859c635c70f812be43d1bf1330c3c792b25871"
+hash = "6f65dba396fd431e37fe24ed8a69216eea6c1451739278dce1a5ec9a82ad8a2b"
 
 [[files]]
 file = "kubejs/data/minecraft/worldgen/biome/ocean.json"
@@ -162,19 +158,19 @@ hash = "52671ee4068a13465aa68d568d07792efe68cae614f505fcfcf14628e4d2c30e"
 
 [[files]]
 file = "kubejs/data/minecraft/worldgen/biome/old_growth_birch_forest.json"
-hash = "6b1839f31bdc2cdebc0dc37d88f05ff5c8a268b4e5f5eec199ce6cd704bdd1fe"
+hash = "e9b2f8391452d689bc4d73711662ea34e56e9f7de3d5197f12a76d49bfca59c5"
 
 [[files]]
 file = "kubejs/data/minecraft/worldgen/biome/old_growth_pine_taiga.json"
-hash = "20a6faeff20de1e0d87c850ba59ee92bdf5bf82e71b10843e798f28944f85878"
+hash = "f8f33c8d733a4e4ed690b7832c26314b6281fb9d11af6ae9d96042c12e4031e6"
 
 [[files]]
 file = "kubejs/data/minecraft/worldgen/biome/old_growth_spruce_taiga.json"
-hash = "b6d5b0eeb6eb6fc576f5ddbceeb4fa46cc18d52a32964942040eec1df78425c4"
+hash = "a0818ab9624ded6a167ae87d18d6c952790e61b922f31a5c87f36bc7fe34ef36"
 
 [[files]]
 file = "kubejs/data/minecraft/worldgen/biome/plains.json"
-hash = "e42ac55dbf1cc95816428a6c4a427b572d37c1c822c75b507c61fad08695f8bc"
+hash = "2c12e761aa186cf42dcf7731d6bd6611c93939b5d574a9407ad07963cef7fbf7"
 
 [[files]]
 file = "kubejs/data/minecraft/worldgen/biome/river.json"
@@ -182,11 +178,11 @@ hash = "c5a18b83edf0ca1724557985ad737026922e75c57f0a29bb739a6d7514cb9830"
 
 [[files]]
 file = "kubejs/data/minecraft/worldgen/biome/savanna.json"
-hash = "338619ab9f5902d783de6daef5bbd54a3618cca53894274f7b8584aea5455ec6"
+hash = "b6c5deb755f731f6828959ad717b69f3f0f93f3a53da197d4e68388e4bb1908f"
 
 [[files]]
 file = "kubejs/data/minecraft/worldgen/biome/savanna_plateau.json"
-hash = "53367e114064beabf91e900921870836b32b2555cabe76428ecf2d82530bc7eb"
+hash = "12439d301dad6ef9c4e6db7d42c9d5c91fdf9e28745d81522994437538860b88"
 
 [[files]]
 file = "kubejs/data/minecraft/worldgen/biome/snowy_beach.json"
@@ -194,15 +190,15 @@ hash = "8c1b3f3cb2b9f94ce410113eeca01b452175e88dd77c607923c975823aee6e35"
 
 [[files]]
 file = "kubejs/data/minecraft/worldgen/biome/snowy_plains.json"
-hash = "117271a39370545cc103bd93bfce7c92d818618a0c1572c3e153323ba0f25b08"
+hash = "c29bbb78c42d93dd09d7ab63eff09975ee8ea67f195db1f05fab97e128847438"
 
 [[files]]
 file = "kubejs/data/minecraft/worldgen/biome/snowy_slopes.json"
-hash = "e07a7cba8fa0c108e394a21cec4fad2a28f11ad6acfc04529ddd9bcfcfb8a826"
+hash = "31b4ab0924d01d9e10a0a329fb2c5e098b4a79caae47a485eaea346ad85eeea2"
 
 [[files]]
 file = "kubejs/data/minecraft/worldgen/biome/snowy_taiga.json"
-hash = "316a23e991676cba7f8a0cfdd3a32d6704849899deea060067e2a7e782beee13"
+hash = "6ac5b4c8d7093f52fcae0df1a5350b7ff1f59e64babe15e538dfbf872239fe41"
 
 [[files]]
 file = "kubejs/data/minecraft/worldgen/biome/sparse_jungle.json"
@@ -210,7 +206,7 @@ hash = "591bcb5ec3373d7e9db26d6c1bbc137e52b64a9ab25b04cb04720dcefeb8b3d7"
 
 [[files]]
 file = "kubejs/data/minecraft/worldgen/biome/stony_peaks.json"
-hash = "1441ae72fabd3ac6f3ac33bd8bc6f8546b7a031cded05bb680dd2ce8bb813a42"
+hash = "42a45edfee6c5cf18a64edeba0569278d9c29239bcbc3a659f116444e31bdc61"
 
 [[files]]
 file = "kubejs/data/minecraft/worldgen/biome/stony_shore.json"
@@ -218,15 +214,15 @@ hash = "4354e0cd28c5275db8694277a9a73cd44446ec6ed3411a44a2fce57c200e8848"
 
 [[files]]
 file = "kubejs/data/minecraft/worldgen/biome/sunflower_plains.json"
-hash = "9da7ed11ef961a9bb6961a379b06cd084c370f9cd65162ef84dea4e8b0a69287"
+hash = "d3863193eba66b6b6d7e6c95c591bd85219eb798c8d79248f0d1b3c47aad133a"
 
 [[files]]
 file = "kubejs/data/minecraft/worldgen/biome/swamp.json"
-hash = "b4afb3766129f663501d5013abc8f158d261723030b26c590891171e5ad13fa9"
+hash = "9cefe48d107904041d5497176811806d2616d4041a3708eb40534c2bbf413fa2"
 
 [[files]]
 file = "kubejs/data/minecraft/worldgen/biome/taiga.json"
-hash = "2fca32918a29fbcfb5e28415cd69689e860bcf65808b8320bb0ff74f543fcb45"
+hash = "d4b5b67078a00f2df1a22d616254cea478db1696db61f1983c90109d7b0ee6f0"
 
 [[files]]
 file = "kubejs/data/minecraft/worldgen/biome/warm_ocean.json"
@@ -250,391 +246,11 @@ hash = "446d49003521c467b1d3b0ccb6ddcbffe31820ac9c4f73b89bbb36434306579f"
 
 [[files]]
 file = "kubejs/data/minecraft/worldgen/biome/wooded_badlands.json"
-hash = "f22e841b113446faa9fde4410c2b522a7874ebe3963b3b2363d944f6133c0415"
+hash = "31796c184f90f4cae639c5bc650a7ca363d887f64ccb5f3ca48dd6d8ba37c270"
 
 [[files]]
 file = "kubejs/data/minecraft/worldgen/structure_set/villages.json"
 hash = "bcede9b3744d00009a5afc336c62a132234ad257ddf2e1d0c10297f801ecf56a"
-
-[[files]]
-file = "kubejs/data/terralith/worldgen/biome/alpha_islands.json"
-hash = "bfc084903d4153828c732ea5926c806ebd03ca4344be49fae8d590f4f6eca598"
-
-[[files]]
-file = "kubejs/data/terralith/worldgen/biome/alpha_islands_winter.json"
-hash = "7e021e220976cc5d8fa6d8898068f7a96e0cbb7dd7250485aaa52e0518d2e24d"
-
-[[files]]
-file = "kubejs/data/terralith/worldgen/biome/alpine_grove.json"
-hash = "5049f73545496092c6e0476004c29cb364ad55f5a652a8c5ab4776c80c1c7932"
-
-[[files]]
-file = "kubejs/data/terralith/worldgen/biome/alpine_highlands.json"
-hash = "e1bc66bb6d2bca01720d1146086f78123220da5cf2179cd5c715dd8a55a76959"
-
-[[files]]
-file = "kubejs/data/terralith/worldgen/biome/amethyst_canyon.json"
-hash = "748ec477bff82eb630b164447781b025c7363fb702233d4eaa9474ebde45a63b"
-
-[[files]]
-file = "kubejs/data/terralith/worldgen/biome/amethyst_rainforest.json"
-hash = "282124a49db393a35b72a3554a91e51ee035f7c21443b5177a9e0ae9e45a378c"
-
-[[files]]
-file = "kubejs/data/terralith/worldgen/biome/ancient_sands.json"
-hash = "aa502e8f1cd4042d4450c97d55f4345b60485fb7919f8029fba549f1cad72afe"
-
-[[files]]
-file = "kubejs/data/terralith/worldgen/biome/arid_highlands.json"
-hash = "9ed1f5ab9e4182aa2103ee4eb422726ef82146d4dca25a4028fe5ef3a9ece4e9"
-
-[[files]]
-file = "kubejs/data/terralith/worldgen/biome/ashen_savanna.json"
-hash = "d76fb52bed062e55b31b1489b6e110596052ce06d78259aba0ce15ddcb4f2d9e"
-
-[[files]]
-file = "kubejs/data/terralith/worldgen/biome/basalt_cliffs.json"
-hash = "184c198777f37ac36f579253b5dc11adde288a659fb77d5b6d93a257b92bf0f4"
-
-[[files]]
-file = "kubejs/data/terralith/worldgen/biome/birch_taiga.json"
-hash = "c7d50d5b4c640fe0698e1f8dae654192dec143ac25ddbe0f9157ee80a4e46267"
-
-[[files]]
-file = "kubejs/data/terralith/worldgen/biome/blooming_plateau.json"
-hash = "cfa6ad0cb4bb2a5b1e24f369ce0a1adff4f070c931b92301905dae8f9655e634"
-
-[[files]]
-file = "kubejs/data/terralith/worldgen/biome/blooming_valley.json"
-hash = "861d8edc56a6c9bb0229f2be86d71f2a25d8c155afc1177d27b409456a7f2d12"
-
-[[files]]
-file = "kubejs/data/terralith/worldgen/biome/brushland.json"
-hash = "94c6b677d2d3328e0d644e75baad3d76bdd6158b0e4343d3074d2837ff099e6f"
-
-[[files]]
-file = "kubejs/data/terralith/worldgen/biome/bryce_canyon.json"
-hash = "a60a9441cb86ff9989229eef5ffeb117508bef0540287bd128c5b7aefca8e3a0"
-
-[[files]]
-file = "kubejs/data/terralith/worldgen/biome/caldera.json"
-hash = "e1c66fa7d01afe15223654809e8173de128ad86867b368edaac20524a8e576b3"
-
-[[files]]
-file = "kubejs/data/terralith/worldgen/biome/cave/andesite_caves.json"
-hash = "d76f30a43be9c3064a4137e95c0566ada5cf26dbec5c63d5531f01d292747d12"
-
-[[files]]
-file = "kubejs/data/terralith/worldgen/biome/cave/deep_caves.json"
-hash = "27d0c1435cad2bd946cdf47c6177c59ffb383d36e0ec39c95920cf66a3c67306"
-
-[[files]]
-file = "kubejs/data/terralith/worldgen/biome/cave/diorite_caves.json"
-hash = "fe81731868f57f1a16fd8f91090f4230d977789027a379e720e4e5ce225a18fa"
-
-[[files]]
-file = "kubejs/data/terralith/worldgen/biome/cave/frostfire_caves.json"
-hash = "b4957c618713fd03286cc9b36eab659cea269a3c35e3b82faa2175758450f8af"
-
-[[files]]
-file = "kubejs/data/terralith/worldgen/biome/cave/fungal_caves.json"
-hash = "0d0911aeb2198c0783f8c34f72837439c00f8bd95d879a63b3b53cfcb959d299"
-
-[[files]]
-file = "kubejs/data/terralith/worldgen/biome/cave/granite_caves.json"
-hash = "5a2ac595c1c0c36607a171919ac78c155f58d234e428a774785db640c39ab367"
-
-[[files]]
-file = "kubejs/data/terralith/worldgen/biome/cave/infested_caves.json"
-hash = "cd7c3c2868f3900f63a5d3c3dc04dd677f3168141dab707503c115c140e6dd9d"
-
-[[files]]
-file = "kubejs/data/terralith/worldgen/biome/cave/mantle_caves.json"
-hash = "e12362387dc34e18d5ac868e5ead387809d0836ea4143aec956ac3cd22715104"
-
-[[files]]
-file = "kubejs/data/terralith/worldgen/biome/cave/thermal_caves.json"
-hash = "6dcf87406e886dc922439cfb84e666a373fc4689aa79c024b3aea8d7c23272d9"
-
-[[files]]
-file = "kubejs/data/terralith/worldgen/biome/cave/tuff_caves.json"
-hash = "4ec81875305878ba7ff5a0ac7a0f225e88675f09f314830a3e1a484cd76438dc"
-
-[[files]]
-file = "kubejs/data/terralith/worldgen/biome/cave/underground_jungle.json"
-hash = "7dd55911d60a31260698aafa27d1083aa3f5196b73d7e3723c2f4609198b7a0e"
-
-[[files]]
-file = "kubejs/data/terralith/worldgen/biome/cloud_forest.json"
-hash = "465d2c4727beadb257c9b61f15243fca0d471f396e8c747a8483d4d7bf3b9de7"
-
-[[files]]
-file = "kubejs/data/terralith/worldgen/biome/cold_shrubland.json"
-hash = "9c6d139afde441d65103bc72563efd5f57553fe25d074416295922879a04be5c"
-
-[[files]]
-file = "kubejs/data/terralith/worldgen/biome/deep_warm_ocean.json"
-hash = "96486cf10b4c354cbf9d6e413f48ca29386d4377f9feef1eb0f16168bd8f101b"
-
-[[files]]
-file = "kubejs/data/terralith/worldgen/biome/desert_canyon.json"
-hash = "af3818135b693a54789b84adb4f3c55639ed041ac1adb1cdadd4d52eeb6e9b69"
-
-[[files]]
-file = "kubejs/data/terralith/worldgen/biome/desert_oasis.json"
-hash = "9d3c615cc98e013b69acc0e1457c95102949814c759f78ee9fcf11650f3753c3"
-
-[[files]]
-file = "kubejs/data/terralith/worldgen/biome/desert_spires.json"
-hash = "124d2f7af1336f099282719d7a7efe52022b34267f9ed9f65c83847a5a8b8182"
-
-[[files]]
-file = "kubejs/data/terralith/worldgen/biome/emerald_peaks.json"
-hash = "89e9bb1e74874ae088f850fd337954444a21a12fc7a254abb6719eac7e808643"
-
-[[files]]
-file = "kubejs/data/terralith/worldgen/biome/forested_highlands.json"
-hash = "62c575b07b0a18a4948851ab4a439b15c9ec2bd6bb5cc9aae13e977cf25298dc"
-
-[[files]]
-file = "kubejs/data/terralith/worldgen/biome/fractured_savanna.json"
-hash = "9d080e74fa1b1f98680850dbab789508ea7a294a16438f597d0d458cdde6e118"
-
-[[files]]
-file = "kubejs/data/terralith/worldgen/biome/frozen_cliffs.json"
-hash = "2cd85ff97a6e8aca15c8342e436673bd7d38c4753eb3390e9fe0a3f19c9620b4"
-
-[[files]]
-file = "kubejs/data/terralith/worldgen/biome/glacial_chasm.json"
-hash = "0ddbf45565a49b2480cc2903efc54c21dcc5df8b1cacd59d53ef501a90d2152c"
-
-[[files]]
-file = "kubejs/data/terralith/worldgen/biome/granite_cliffs.json"
-hash = "93800ac0b721700472828bbd5a194bcfe4240ae033a39cd4fb604a77fa5742e4"
-
-[[files]]
-file = "kubejs/data/terralith/worldgen/biome/gravel_beach.json"
-hash = "c56202d5d10077ac5fd7aaee05a8265b3368a9f2815671ecec47f5f331df652f"
-
-[[files]]
-file = "kubejs/data/terralith/worldgen/biome/gravel_desert.json"
-hash = "6f960ef6ff578f51d248ec276d377bb602d941fccdd3990003f62663d64433e7"
-
-[[files]]
-file = "kubejs/data/terralith/worldgen/biome/haze_mountain.json"
-hash = "c48fadca7795a44bb49d5df4de1597b55e8e9327d96f9523f7153250c6d7d6b9"
-
-[[files]]
-file = "kubejs/data/terralith/worldgen/biome/highlands.json"
-hash = "d40daf0a97be129abb76f60142409d54b2f415750b5743608e97b69136dc027c"
-
-[[files]]
-file = "kubejs/data/terralith/worldgen/biome/hot_shrubland.json"
-hash = "3097b77fcfe745912c6b63c8ede8a3bef4cc4448389dd1f3217c187947e5a157"
-
-[[files]]
-file = "kubejs/data/terralith/worldgen/biome/ice_marsh.json"
-hash = "77036d74e946231ef1434878d5ba1537537680f77953e7c2865d2e0c4540cce2"
-
-[[files]]
-file = "kubejs/data/terralith/worldgen/biome/jungle_mountains.json"
-hash = "7d26ebcd659c5c999257fbb3f8ece1797f8bddae75e920b2642a00d9fa9aab54"
-
-[[files]]
-file = "kubejs/data/terralith/worldgen/biome/lavender_forest.json"
-hash = "1b8ce01f50ef338c066d372bf09e842c28a72554654efcbe39a5f6b7a1a75a51"
-
-[[files]]
-file = "kubejs/data/terralith/worldgen/biome/lavender_valley.json"
-hash = "c38d9404ade532156d31fa40733d12bce6c310e208d03e91692789258166338e"
-
-[[files]]
-file = "kubejs/data/terralith/worldgen/biome/lush_desert.json"
-hash = "e1096408f312645555cb3ed2d1cf4d6d075dccdcd2299446713d4983e9e553d7"
-
-[[files]]
-file = "kubejs/data/terralith/worldgen/biome/lush_valley.json"
-hash = "ec4dca5462143e78599e5d61f2bfbeb18c9088b2324b7a42e8902d90723c7bc2"
-
-[[files]]
-file = "kubejs/data/terralith/worldgen/biome/mirage_isles.json"
-hash = "60a5b0db6c2e8a9efb59e4ed4a457c1523104d3224058795e813dbcdc766bed3"
-
-[[files]]
-file = "kubejs/data/terralith/worldgen/biome/moonlight_grove.json"
-hash = "a1ebf611a560f6064ce580fdd2117e0770729b1d057cd47141f2c076095fe75a"
-
-[[files]]
-file = "kubejs/data/terralith/worldgen/biome/moonlight_valley.json"
-hash = "e579e85780c87932ace9ad450aa752b4cb3d3a7514b5d605ed3cf41e32d69eab"
-
-[[files]]
-file = "kubejs/data/terralith/worldgen/biome/orchid_swamp.json"
-hash = "2c5ff168b875764e92285274f4f7dccbd75fbff5203d90b9b6bad3bfc20d95ee"
-
-[[files]]
-file = "kubejs/data/terralith/worldgen/biome/painted_mountains.json"
-hash = "ec49e4a51912aea2fe67778fee165d7ba7678ef03d7399ff72ed6d9c490dbd29"
-
-[[files]]
-file = "kubejs/data/terralith/worldgen/biome/red_oasis.json"
-hash = "affd1a723f71ea5666ee0b8badf064985873dce2092eb2e27f0125ca265418f7"
-
-[[files]]
-file = "kubejs/data/terralith/worldgen/biome/rocky_jungle.json"
-hash = "7d26ebcd659c5c999257fbb3f8ece1797f8bddae75e920b2642a00d9fa9aab54"
-
-[[files]]
-file = "kubejs/data/terralith/worldgen/biome/rocky_mountains.json"
-hash = "d55604d653b00a4dab91242b0f85a1ad30970ae41a2dca592883835fccd1f368"
-
-[[files]]
-file = "kubejs/data/terralith/worldgen/biome/rocky_shrubland.json"
-hash = "a2cd13641a070e3000b3ec4456be331cb61030220a2823b9d002572ea29de489"
-
-[[files]]
-file = "kubejs/data/terralith/worldgen/biome/sakura_grove.json"
-hash = "e7d0edfb319cc746fb10a805fae0a9538479a229d77fd7ffc8f354756972b371"
-
-[[files]]
-file = "kubejs/data/terralith/worldgen/biome/sakura_valley.json"
-hash = "ad21e6847b741afb4b8d2d3caf8c29c709746f623799d2a42b9f0905461083a2"
-
-[[files]]
-file = "kubejs/data/terralith/worldgen/biome/sandstone_valley.json"
-hash = "27513452f7cf9c8f1914d7b6358f0d4228f72087bf83216b0b7544c523b3c43b"
-
-[[files]]
-file = "kubejs/data/terralith/worldgen/biome/savanna_badlands.json"
-hash = "776f3dd5f07ab8ba49a704ef1bcc969e8197439a839595cf8fb104d7fe743737"
-
-[[files]]
-file = "kubejs/data/terralith/worldgen/biome/savanna_slopes.json"
-hash = "fd0062279b428d327070a9e94bb6c2f896ea1601570b6112f264f5e9b01e7071"
-
-[[files]]
-file = "kubejs/data/terralith/worldgen/biome/scarlet_mountains.json"
-hash = "28b9499455ba5d3beaf7879c01a6ea3841a07a7397cbb2a398463bd64ee95f45"
-
-[[files]]
-file = "kubejs/data/terralith/worldgen/biome/shield.json"
-hash = "c30415545d52d179e7984b0ff9bd53e48605bc3042c47b2f0632d6110f1c18a3"
-
-[[files]]
-file = "kubejs/data/terralith/worldgen/biome/shield_clearing.json"
-hash = "b527eabc54a272bfb63e45aecb70667fd9180bbe54f9f1eab7e7314ac851b64d"
-
-[[files]]
-file = "kubejs/data/terralith/worldgen/biome/shrubland.json"
-hash = "20de04e4c24a1e71fd1f53e5474d53eef6b5284bdf3f7cb12f34916f664859ed"
-
-[[files]]
-file = "kubejs/data/terralith/worldgen/biome/siberian_grove.json"
-hash = "82389086caadd6b1ba372430afce105e853d1c852673b703bb7234a8d31a5cb5"
-
-[[files]]
-file = "kubejs/data/terralith/worldgen/biome/siberian_taiga.json"
-hash = "98549071409f5dc51bcbcebec73f8d46ea57db316445a2071017f6b402d8130f"
-
-[[files]]
-file = "kubejs/data/terralith/worldgen/biome/skylands_autumn.json"
-hash = "dc8441751c40efcb452e12e0cf292953b20e6a223f7c5946fd35facfcf2b9022"
-
-[[files]]
-file = "kubejs/data/terralith/worldgen/biome/skylands_spring.json"
-hash = "022be481034f4775f5ca478960edeeaa4fd398b4b34ddc18533634dd13539e16"
-
-[[files]]
-file = "kubejs/data/terralith/worldgen/biome/skylands_summer.json"
-hash = "9731df9faee83df06af8f459addb3d91b1c281a73dc7a8943dc6da8b205c0eb1"
-
-[[files]]
-file = "kubejs/data/terralith/worldgen/biome/skylands_winter.json"
-hash = "a81e03ccfef4c8bdf001421613838618b9f3537ea90860e557ef1be4fc0704aa"
-
-[[files]]
-file = "kubejs/data/terralith/worldgen/biome/snowy_badlands.json"
-hash = "db06b7f49945968c9e76945f5ee451bd7bc3ff762a73de733202c34a3a77bbaa"
-
-[[files]]
-file = "kubejs/data/terralith/worldgen/biome/snowy_cherry_grove.json"
-hash = "2eefa391927fdb88a3459b239ec7b0923aa11f1640d2f8d348620d56bad5e17e"
-
-[[files]]
-file = "kubejs/data/terralith/worldgen/biome/snowy_maple_forest.json"
-hash = "467ef523e95ec035437f3f451a750b9d200e3acb68c3c3f2b60e69317d4013d7"
-
-[[files]]
-file = "kubejs/data/terralith/worldgen/biome/snowy_shield.json"
-hash = "a0670d6d68e78b1c419bd3b946844dc31d8c6cbda3af0a9fd53b2644795031dd"
-
-[[files]]
-file = "kubejs/data/terralith/worldgen/biome/steppe.json"
-hash = "5d127f5f7593da8f6f46cb16ba423d09288f3515bac88bdca0a68ec19709e26e"
-
-[[files]]
-file = "kubejs/data/terralith/worldgen/biome/stony_spires.json"
-hash = "62e62ef9fd0f86a6b2f4b8afe91c7feba6dd33f0b1197ec5fb4984942606ca05"
-
-[[files]]
-file = "kubejs/data/terralith/worldgen/biome/temperate_highlands.json"
-hash = "d99fa8809d7ca64aba66a44867ac28bd9b161b8f581efffaf5856ba817aa4639"
-
-[[files]]
-file = "kubejs/data/terralith/worldgen/biome/tropical_jungle.json"
-hash = "0e2fb1fa24fcc816b7c2a6eee9bb269707684b5a8c355bb3b2116c651f521f6c"
-
-[[files]]
-file = "kubejs/data/terralith/worldgen/biome/valley_clearing.json"
-hash = "b307f4374310686cea7b14885dd70a83de50b0b83d4770f7409ada20c64246da"
-
-[[files]]
-file = "kubejs/data/terralith/worldgen/biome/volcanic_crater.json"
-hash = "e762a2762de73ccdcc6f2883a3918502cdc93c05cc392c03ced476f5cdf6563b"
-
-[[files]]
-file = "kubejs/data/terralith/worldgen/biome/volcanic_peaks.json"
-hash = "c34f8da75a08d9f962f9a3bea430eba8ab97e56b6764b452e5776342b0256bd8"
-
-[[files]]
-file = "kubejs/data/terralith/worldgen/biome/warm_river.json"
-hash = "136c95abf34c47a205141f2cdc94a8808862c6e314dcdaf3c6ff70c9d2022e0f"
-
-[[files]]
-file = "kubejs/data/terralith/worldgen/biome/warped_mesa.json"
-hash = "1d6b6e88e0b72374f57cf8501c739e75a5590bceac3d5c48169fc8fc7e7bdd1e"
-
-[[files]]
-file = "kubejs/data/terralith/worldgen/biome/white_cliffs.json"
-hash = "6f7a434f163012a6b1a13ec18bd2e75c48d3a071b2dec0de752d9213ea872e75"
-
-[[files]]
-file = "kubejs/data/terralith/worldgen/biome/white_mesa.json"
-hash = "45298246ea630f67e35d91f9b8881000571780e2ff80fcf92717e918293cb544"
-
-[[files]]
-file = "kubejs/data/terralith/worldgen/biome/windswept_spires.json"
-hash = "291ad324ab3a1931f2d044f16fd9d5ac58a6c18215854597376d4df728ab9912"
-
-[[files]]
-file = "kubejs/data/terralith/worldgen/biome/wintry_forest.json"
-hash = "eb2bc55491c1ee2395110843bad550b3916ff453927d2f1dd5f044eac6d984e9"
-
-[[files]]
-file = "kubejs/data/terralith/worldgen/biome/wintry_lowlands.json"
-hash = "eb2bc55491c1ee2395110843bad550b3916ff453927d2f1dd5f044eac6d984e9"
-
-[[files]]
-file = "kubejs/data/terralith/worldgen/biome/yellowstone.json"
-hash = "726dee7d002f7208899c26ce288ae22f349c044fd8fe57ffceaddd37a3645c75"
-
-[[files]]
-file = "kubejs/data/terralith/worldgen/biome/yosemite_cliffs.json"
-hash = "c4432cedca989bff10351d40c8e18b2bbe41e523fd16cdde89abc909162853e7"
-
-[[files]]
-file = "kubejs/data/terralith/worldgen/biome/yosemite_lowlands.json"
-hash = "9af173d4e40fa17b836417eb46300701ba2208da21475efb6d9d66f47ad919e0"
 
 [[files]]
 file = "mods/appleskin.pw.toml"
@@ -742,11 +358,6 @@ hash = "51e129832b04acd57da470fc41725bad5e101b6a6b1d4901fd8ea7a92b14e13d"
 metafile = true
 
 [[files]]
-file = "mods/lithostitched.pw.toml"
-hash = "c0611d8448bc043f372a008a435e14aa238ba8fca52fd1d79634424576ea9e12"
-metafile = true
-
-[[files]]
 file = "mods/mezzconfig.pw.toml"
 hash = "31d0eea187dfa6496aaacdba12c638c01faa66f5c3fa7deabb59f024e38e6787"
 metafile = true
@@ -789,16 +400,6 @@ metafile = true
 [[files]]
 file = "mods/spark.pw.toml"
 hash = "593fa7b30ab016aa45be07bd6bef3a9f160ed0f24689850d60bf84995d69b843"
-metafile = true
-
-[[files]]
-file = "mods/tectonic.pw.toml"
-hash = "dd46fad79cf33a00123be0a74c73581da72cd98503ef23822a624a08f4b10ff2"
-metafile = true
-
-[[files]]
-file = "mods/terralith.pw.toml"
-hash = "7a94d48dc640239a65b9cb089d8a188308c5a418ac644de60c9437b5c93ca4a9"
 metafile = true
 
 [[files]]

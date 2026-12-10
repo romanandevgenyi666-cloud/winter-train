@@ -16,13 +16,11 @@
          "tick_delay" : 6000
       },
       "sky_color" : 7842047,
-      "water_color" : 10128356,
+      "water_color" : 4159204,
       "water_fog_color" : 329011
    },
    "features" : [
-      [
-         "terralith:mushroom/destroy_cliff"
-      ],
+      [],
       [
          "minecraft:lake_lava_underground",
          "minecraft:lake_lava_surface"
@@ -37,6 +35,7 @@
       [],
       [],
       [
+         "minecraft:ore_dirt",
          "minecraft:ore_gravel",
          "minecraft:ore_granite_upper",
          "minecraft:ore_granite_lower",
@@ -72,8 +71,6 @@
          "minecraft:spring_lava"
       ],
       [
-         "terralith:mushroom/huge_mushroom_scattered",
-         "terralith:mushroom/patch_mushroom",
          "minecraft:glow_lichen",
          "minecraft:mushroom_island_vegetation",
          "minecraft:brown_mushroom_taiga",

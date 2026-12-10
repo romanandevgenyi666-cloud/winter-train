@@ -26,14 +26,7 @@
       "water_fog_color" : 329011
    },
    "features" : [
-      [
-         "terralith:erosion/wind_line",
-         "terralith:erosion/wind_line_special",
-         "terralith:erosion/tuff_line",
-         "terralith:erosion/cobble_line",
-         "terralith:erosion/moss_line",
-         "terralith:erosion/slabs"
-      ],
+      [],
       [
          "minecraft:lake_lava_underground",
          "minecraft:lake_lava_surface"
@@ -48,6 +41,7 @@
       [],
       [],
       [
+         "minecraft:ore_dirt",
          "minecraft:ore_gravel",
          "minecraft:ore_granite_upper",
          "minecraft:ore_granite_lower",

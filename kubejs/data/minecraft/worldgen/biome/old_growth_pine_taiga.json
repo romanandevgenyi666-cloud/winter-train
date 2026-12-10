@@ -15,14 +15,18 @@
          "sound" : "minecraft:ambient.cave",
          "tick_delay" : 6000
       },
+      "music" : {
+         "max_delay" : 24000,
+         "min_delay" : 12000,
+         "replace_current_music" : false,
+         "sound" : "minecraft:music.overworld.old_growth_taiga"
+      },
       "sky_color" : 8168447,
       "water_color" : 4159204,
       "water_fog_color" : 329011
    },
    "features" : [
-      [
-         "terralith:taiga/mega/boulders"
-      ],
+      [],
       [
          "minecraft:lake_lava_underground",
          "minecraft:lake_lava_surface"
@@ -80,8 +84,8 @@
          "minecraft:flower_default",
          "minecraft:patch_grass_taiga",
          "minecraft:patch_dead_bush",
-         "minecraft:brown_mushroom_taiga",
-         "minecraft:red_mushroom_taiga",
+         "minecraft:brown_mushroom_old_growth",
+         "minecraft:red_mushroom_old_growth",
          "minecraft:brown_mushroom_normal",
          "minecraft:red_mushroom_normal",
          "minecraft:patch_sugar_cane",
@@ -130,8 +134,8 @@
             "weight" : 8
          },
          {
-            "maxCount" : 2,
-            "minCount" : 2,
+            "maxCount" : 4,
+            "minCount" : 4,
             "type" : "minecraft:wolf",
             "weight" : 8
          },
@@ -142,15 +146,9 @@
             "weight" : 4
          },
          {
-            "maxCount" : 2,
-            "minCount" : 1,
-            "type" : "minecraft:fox",
-            "weight" : 8
-         },
-         {
             "maxCount" : 4,
-            "minCount" : 4,
-            "type" : "minecraft:wolf",
+            "minCount" : 2,
+            "type" : "minecraft:fox",
             "weight" : 8
          }
       ],

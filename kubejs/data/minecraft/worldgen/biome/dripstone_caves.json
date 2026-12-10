@@ -26,11 +26,7 @@
       "water_fog_color" : 329011
    },
    "features" : [
-      [
-         "terralith:cave/fuck_art_just_need_performance/split/diorite",
-         "terralith:cave/fuck_art_just_need_performance/split/andesite",
-         "terralith:cave/fuck_art_just_need_performance/split/granite"
-      ],
+      [],
       [
          "minecraft:lake_lava_underground",
          "minecraft:lake_lava_surface"
@@ -77,9 +73,6 @@
          "minecraft:disk_gravel"
       ],
       [
-         "terralith:cave/stone/granite_roots",
-         "terralith:cave/stone/andesite_boulders",
-         "terralith:cave/stone/diorite_clearing",
          "minecraft:dripstone_cluster",
          "minecraft:pointed_dripstone"
       ],
@@ -88,8 +81,6 @@
          "minecraft:spring_lava"
       ],
       [
-         "terralith:cave/generic/noise_reducer",
-         "terralith:cave/generic/noise_reducer_small",
          "minecraft:glow_lichen",
          "minecraft:patch_tall_grass_2",
          "minecraft:trees_plains",
