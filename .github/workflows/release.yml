@@ -10,6 +10,8 @@
 #     канал: pack.toml берётся из этой ветки (каждый push в неё сразу доходит до
 #     тестеров), релиз — prerelease, ветку `release` workflow НЕ трогает.
 # Имя инстанса Prism = name из pack.toml (у экспериментов уникальное).
+# Тело релиза = раздел версии из CHANGELOG.md + весь TESTING.md
+# (scripts/release-notes.sh); нет раздела для версии — релиз падает до сборки.
 # Ручной запуск (workflow_dispatch) — только сборка файлов (артефакт).
 name: Release
 
@@ -70,6 +72,9 @@ jobs:
             echo "channel=$CHANNEL"; echo "prerelease=$PRE"; echo "updater=$UPD"
           } >> "$GITHUB_OUTPUT"
           echo "Сборка «$NAME» $VERSION, канал $CHANNEL, prerelease=$PRE"
+
+      - name: Описание релиза (CHANGELOG.md + TESTING.md)
+        run: scripts/release-notes.sh "${{ steps.v.outputs.version }}" > notes.md
 
       - name: index.toml актуален
         run: |
@@ -140,24 +145,5 @@ jobs:
           PRE: ${{ steps.v.outputs.prerelease }}
           UPD: ${{ steps.v.outputs.updater }}
         run: |
-          PREV="$(git describe --tags --abbrev=0 "${GITHUB_REF_NAME}^" 2>/dev/null || true)"
-          {
-            if [ "$PRE" = true ]; then
-              echo "> **Экспериментальная сборка** (ветка \`$CHANNEL\`). Ставится отдельным инстансом «$NAME» и"
-              echo "> обновляется из ветки \`$CHANNEL\`, основной сборке не мешает. Подробности — README ветки:"
-              echo "> https://github.com/${GITHUB_REPOSITORY}/blob/${CHANNEL}/README.md"
-              echo
-            fi
-            echo "Minecraft ${{ steps.v.outputs.mc }}, NeoForge ${{ steps.v.outputs.neo }}. Как установить — README."
-            echo
-            echo "| Файл | Для чего |"
-            echo "|---|---|"
-            echo "| \`WinterTrain-Prism-${VERSION}.zip\` | Prism Launcher (рекомендуется): импорт, сборка обновляется сама при каждом запуске |"
-            echo "| \`WinterTrain-${VERSION}.mrpack\` | Modrinth App и другие лаунчеры с .mrpack (обновление — новый .mrpack) |"
-            echo "| \`${UPD}\` | Любой другой лаунчер: \`обновить-сборку.bat\` в папке игры |"
-            echo
-            echo "### Изменения"
-            if [ -n "$PREV" ]; then git log --format='- %s' "$PREV..HEAD"; else echo "- Первый выпуск"; fi
-          } > notes.md
           FLAGS=""; [ "$PRE" = true ] && FLAGS="--prerelease --latest=false"
           gh release create "$GITHUB_REF_NAME" dist/* --title "$NAME $VERSION" --notes-file notes.md $FLAGS
