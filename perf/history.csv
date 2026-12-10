@@ -1,0 +1,2 @@
+date,commit,chunks_per_sec,mean_mspt_ms,worst_tick_ms,gen_time_s,chunks,radius,seed,memory,mods,profile
+2026-12-10 13:09,8789dc7,64.0,0.9,96.1,66,4225,500,20261210,8G,27,perf/profiles/2026-12-10_13-09-8789dc7.sparkprofile
