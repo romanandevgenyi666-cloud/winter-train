@@ -1,7 +1,14 @@
 #!/usr/bin/env bash
 # Тестовый запуск выделенного сервера NeoForge со сборкой packwiz.
 #
-#   scripts/test-server.sh [--keep-world] [--timeout СЕК] [--linger СЕК]
+#   scripts/test-server.sh [--keep-world] [--timeout СЕК] [--linger СЕК] [--script ФАЙЛ]
+#   --script: сценарий после "Done (" — строки:
+#               cmd <команда>              отправить команду; {M1+16} — арифметика
+#                                          с группами последнего capture (M1..M9)
+#               wait <таймаут> <регулярка>  ждать строку в консоли после последней cmd
+#               capture <таймаут> <регулярка>  как wait, плюс группы → M1..M9
+#               sleep <сек>
+#             (# — комментарий). Таймаут wait или падение сервера = УПАЛ.
 #   --linger: сколько секунд серверу поработать после "Done (" до остановки
 #             (для модов, которые что-то делают уже в запущенном мире)
 #
@@ -27,14 +34,17 @@ TIMEOUT=600          # 10 минут на "Done ("
 STOP_TIMEOUT=90      # сколько ждать завершения после "stop"
 KEEP_WORLD=0
 LINGER=0
+SCRIPT_FILE=""
+SCRIPT_FAIL=0
 MEMORY="${TEST_SERVER_MEMORY:-4G}"
 
 while [[ $# -gt 0 ]]; do
     case "$1" in
         --keep-world) KEEP_WORLD=1 ;;
         --linger) LINGER="$2"; shift ;;
+        --script) SCRIPT_FILE="$(cd "$(dirname "$2")" && pwd)/$(basename "$2")"; [[ -f "$SCRIPT_FILE" ]] || { echo "Нет файла $2" >&2; exit 2; }; shift ;;
         --timeout) TIMEOUT="$2"; shift ;;
-        -h|--help) sed -n '2,13p' "$0"; exit 0 ;;
+        -h|--help) sed -n '2,21p' "$0"; exit 0 ;;
         *) echo "Неизвестный аргумент: $1" >&2; exit 2 ;;
     esac
     shift
@@ -148,16 +158,60 @@ else ARGS_FILE="libraries/net/neoforged/neoforge/$NEO_VERSION/unix_args.txt"; fi
 
 START_MARK="$SERVER_DIR/.run-start"
 touch "$START_MARK"
-rm -f logs/latest.log stopflag .feeder-quit
+rm -f logs/latest.log .feeder-quit
 CONSOLE="$SERVER_DIR/console.out"
+CMD_QUEUE="$SERVER_DIR/.cmd-queue"
+: > "$CMD_QUEUE"
+send_cmd() { echo "$*" >> "$CMD_QUEUE"; }
+
+# Сценарий --script: cmd / wait <таймаут> <регулярка> / sleep. wait ищет строку в
+# консоли среди строк, появившихся после последней cmd. 1 — таймаут или падение.
+run_script() {
+    local line kind arg re to start hit from
+    from=$(wc -l < "$CONSOLE")
+    while IFS= read -r line || [[ -n "$line" ]]; do
+        line="${line%$'\r'}"
+        [[ -z "${line// }" || "$line" == \#* ]] && continue
+        kind="${line%% *}"; arg="${line#* }"
+        # cmd: {выражение} → значение bash-арифметики; M1..M9 — группы последнего wait
+        if [[ "$kind" == cmd ]]; then
+            while [[ "$arg" =~ \{([^}]*)\} ]]; do
+                arg="${arg/"${BASH_REMATCH[0]}"/$(( BASH_REMATCH[1] ))}"
+            done
+        fi
+        case "$kind" in
+            cmd)   from=$(wc -l < "$CONSOLE"); send_cmd "$arg"; echo "    > $arg" ;;
+            sleep) sleep "$arg" ;;
+            wait|capture)
+                to="${arg%% *}"; re="${arg#* }"; start=$SECONDS
+                [[ "$to" =~ ^[0-9]+$ ]] || { warn "wait: первым должен быть таймаут: $line"; return 1; }
+                while :; do
+                    hit="$(tail -n +"$((from + 1))" "$CONSOLE" | grep -a -m1 -E -- "$re")"
+                    [[ -n "$hit" ]] && break
+                    kill -0 "$JAVA_PID" 2>/dev/null || { warn "сервер завершился во время ожидания: $re"; return 1; }
+                    (( SECONDS - start >= to )) && { warn "таймаут ${to}с в ожидании: $re"; return 1; }
+                    sleep 0.5
+                done
+                if [[ "$kind" == capture && "$hit" =~ $re ]]; then
+                    for k in 1 2 3 4 5 6 7 8 9; do printf -v "M$k" '%s' "${BASH_REMATCH[k]:-}"; done
+                fi
+                echo "    ✓ через $((SECONDS - start))с: $(tr -d '\r' <<< "$hit" | sed -E 's/^\[[^]]*\] \[[^]]*\]( \[[^]]*\])?: //' | cut -c1-220)" ;;
+            *) warn "неизвестная строка сценария: $line" ;;
+        esac
+    done < "$1"
+}
 
 step "Запуск сервера (таймаут ${TIMEOUT}с)"
 RUN_START=$SECONDS
-# stdin сервера: шлёт "stop" при появлении stopflag и держит stdin открытым,
-# пока скрипт не создаст .feeder-quit (иначе wait ждал бы его вечно).
-( while [[ ! -f stopflag && ! -f .feeder-quit ]]; do sleep 1; done
-  [[ -f stopflag ]] && echo stop
-  while [[ ! -f .feeder-quit ]]; do sleep 1; done ) \
+# stdin сервера: построчно пересылает новые строки из .cmd-queue (send_cmd) и
+# держит stdin открытым, пока скрипт не создаст .feeder-quit (иначе wait ждал
+# бы этот процесс вечно).
+( sent=0
+  while [[ ! -f .feeder-quit ]]; do
+      total=$(wc -l < .cmd-queue 2>/dev/null || echo 0)
+      if (( total > sent )); then sed -n "$((sent + 1)),${total}p" .cmd-queue; sent=$total; fi
+      sleep 0.5
+  done ) \
     | java @user_jvm_args.txt "@$ARGS_FILE" nogui > "$CONSOLE" 2>&1 &
 JAVA_PID=$!
 
@@ -173,12 +227,16 @@ DONE_LINE="$(grep -m1 -o 'Done ([0-9.,]*s)' "$CONSOLE" 2>/dev/null)"
 
 if [[ $STATUS == done ]]; then
     step "Сервер запустился за ${STARTUP_TIME}с ($DONE_LINE)"
+    if [[ -n "$SCRIPT_FILE" ]]; then
+        step "Сценарий $(basename "$SCRIPT_FILE")"
+        run_script "$SCRIPT_FILE" || SCRIPT_FAIL=1
+    fi
     if (( LINGER > 0 )); then
         step "Сервер работает ещё ${LINGER}с (--linger)"
         for _ in $(seq 1 "$LINGER"); do kill -0 "$JAVA_PID" 2>/dev/null || break; sleep 1; done
     fi
     if kill -0 "$JAVA_PID" 2>/dev/null; then step "Останавливаю сервер"; else STATUS=exited; fi
-    touch stopflag
+    send_cmd stop
     for _ in $(seq 1 "$STOP_TIMEOUT"); do
         kill -0 "$JAVA_PID" 2>/dev/null || break
         sleep 1
@@ -194,7 +252,7 @@ fi
 touch .feeder-quit
 wait "$JAVA_PID" 2>/dev/null
 JAVA_PID=""
-rm -f stopflag .feeder-quit
+rm -f .feeder-quit "$CMD_QUEUE"
 
 # ---------------------------------------------------------------- 4. Разбор логов
 step "Разбор логов"
@@ -281,6 +339,9 @@ case "$STATUS" in
              REPORT+="$(grep -v -E '^[[:space:]]+(at |\.\.\. [0-9]+ more)' "$CONSOLE" | tail -12 | cut -c1-300 | sed 's/^/    /')"$'\n' ;;
     timeout) FAIL=1; REPORT+="${RED}✗ Таймаут ${TIMEOUT}с без \"Done (\"${RESET}"$'\n' ;;
 esac
+if [[ $SCRIPT_FAIL -eq 1 ]]; then
+    FAIL=1; REPORT+="${RED}✗ Сценарий --script не выполнен (см. вывод выше)${RESET}"$'\n'
+fi
 
 printf '%s' "$REPORT"
 echo

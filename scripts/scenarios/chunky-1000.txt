@@ -1,0 +1,8 @@
+# Замер скорости генерации: Chunky, радиус 1000 блоков вокруг спавна, overworld.
+# Запуск: scripts/test-server.sh --timeout 900 --script scripts/scenarios/chunky-1000.txt
+cmd chunky world minecraft:overworld
+wait 30 Chunky
+cmd chunky radius 1000
+wait 30 Chunky
+cmd chunky start
+wait 3600 Task finished for minecraft:overworld

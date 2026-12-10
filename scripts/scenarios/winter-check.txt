@@ -1,0 +1,199 @@
+# Проверка датапака «вечная зима» (scripts/gen-winter-datapack.sh) на свежем мире.
+# Запуск: scripts/test-server.sh --script scripts/scenarios/winter-check.txt
+# Сводка: scripts/scenarios/winter-report.sh
+# 1) Деревни: кроме снежных, не должно быть никаких.
+cmd locate structure minecraft:village_plains
+wait 300 (Could not find|There is no|The nearest)
+cmd locate structure minecraft:village_desert
+wait 300 (Could not find|There is no|The nearest)
+cmd locate structure minecraft:village_savanna
+wait 300 (Could not find|There is no|The nearest)
+cmd locate structure minecraft:village_taiga
+wait 300 (Could not find|There is no|The nearest)
+cmd locate structure minecraft:village_snowy
+wait 300 (Could not find|There is no|The nearest)
+# 2) Снег на суше: участки 32x32 у снежной деревни, в равнинах и в пустыне
+#    (/fill ... replace считает изменённые блоки; мир тестовый). M1 = x, M3 = z.
+cmd locate structure minecraft:village_snowy
+capture 300 The nearest .* is at \[(-?[0-9]+), (~|-?[0-9]+), (-?[0-9]+)\]
+cmd forceload add {M1-16} {M3-16} {M1+15} {M3+15}
+wait 120 (Marked|already)
+sleep 5
+cmd fill {M1-16} 40 {M3-16} {M1+15} 71 {M3+15} minecraft:snow_block replace minecraft:snow
+wait 30 (Successfully filled|No blocks were filled|out of the world|not loaded)
+cmd fill {M1-16} 40 {M3-16} {M1+15} 71 {M3+15} minecraft:dirt replace minecraft:grass_block[snowy=false]
+wait 30 (Successfully filled|No blocks were filled|out of the world|not loaded)
+cmd fill {M1-16} 40 {M3-16} {M1+15} 71 {M3+15} minecraft:packed_ice replace minecraft:ice
+wait 30 (Successfully filled|No blocks were filled|out of the world|not loaded)
+cmd fill {M1-16} 72 {M3-16} {M1+15} 103 {M3+15} minecraft:snow_block replace minecraft:snow
+wait 30 (Successfully filled|No blocks were filled|out of the world|not loaded)
+cmd fill {M1-16} 72 {M3-16} {M1+15} 103 {M3+15} minecraft:dirt replace minecraft:grass_block[snowy=false]
+wait 30 (Successfully filled|No blocks were filled|out of the world|not loaded)
+cmd fill {M1-16} 72 {M3-16} {M1+15} 103 {M3+15} minecraft:packed_ice replace minecraft:ice
+wait 30 (Successfully filled|No blocks were filled|out of the world|not loaded)
+cmd fill {M1-16} 104 {M3-16} {M1+15} 135 {M3+15} minecraft:snow_block replace minecraft:snow
+wait 30 (Successfully filled|No blocks were filled|out of the world|not loaded)
+cmd fill {M1-16} 104 {M3-16} {M1+15} 135 {M3+15} minecraft:dirt replace minecraft:grass_block[snowy=false]
+wait 30 (Successfully filled|No blocks were filled|out of the world|not loaded)
+cmd fill {M1-16} 104 {M3-16} {M1+15} 135 {M3+15} minecraft:packed_ice replace minecraft:ice
+wait 30 (Successfully filled|No blocks were filled|out of the world|not loaded)
+cmd fill {M1-16} 136 {M3-16} {M1+15} 167 {M3+15} minecraft:snow_block replace minecraft:snow
+wait 30 (Successfully filled|No blocks were filled|out of the world|not loaded)
+cmd fill {M1-16} 136 {M3-16} {M1+15} 167 {M3+15} minecraft:dirt replace minecraft:grass_block[snowy=false]
+wait 30 (Successfully filled|No blocks were filled|out of the world|not loaded)
+cmd fill {M1-16} 136 {M3-16} {M1+15} 167 {M3+15} minecraft:packed_ice replace minecraft:ice
+wait 30 (Successfully filled|No blocks were filled|out of the world|not loaded)
+cmd fill {M1-16} 168 {M3-16} {M1+15} 199 {M3+15} minecraft:snow_block replace minecraft:snow
+wait 30 (Successfully filled|No blocks were filled|out of the world|not loaded)
+cmd fill {M1-16} 168 {M3-16} {M1+15} 199 {M3+15} minecraft:dirt replace minecraft:grass_block[snowy=false]
+wait 30 (Successfully filled|No blocks were filled|out of the world|not loaded)
+cmd fill {M1-16} 168 {M3-16} {M1+15} 199 {M3+15} minecraft:packed_ice replace minecraft:ice
+wait 30 (Successfully filled|No blocks were filled|out of the world|not loaded)
+cmd fill {M1-16} 200 {M3-16} {M1+15} 231 {M3+15} minecraft:snow_block replace minecraft:snow
+wait 30 (Successfully filled|No blocks were filled|out of the world|not loaded)
+cmd fill {M1-16} 200 {M3-16} {M1+15} 231 {M3+15} minecraft:dirt replace minecraft:grass_block[snowy=false]
+wait 30 (Successfully filled|No blocks were filled|out of the world|not loaded)
+cmd fill {M1-16} 200 {M3-16} {M1+15} 231 {M3+15} minecraft:packed_ice replace minecraft:ice
+wait 30 (Successfully filled|No blocks were filled|out of the world|not loaded)
+cmd fill {M1-16} 232 {M3-16} {M1+15} 263 {M3+15} minecraft:snow_block replace minecraft:snow
+wait 30 (Successfully filled|No blocks were filled|out of the world|not loaded)
+cmd fill {M1-16} 232 {M3-16} {M1+15} 263 {M3+15} minecraft:dirt replace minecraft:grass_block[snowy=false]
+wait 30 (Successfully filled|No blocks were filled|out of the world|not loaded)
+cmd fill {M1-16} 232 {M3-16} {M1+15} 263 {M3+15} minecraft:packed_ice replace minecraft:ice
+wait 30 (Successfully filled|No blocks were filled|out of the world|not loaded)
+cmd fill {M1-16} 264 {M3-16} {M1+15} 295 {M3+15} minecraft:snow_block replace minecraft:snow
+wait 30 (Successfully filled|No blocks were filled|out of the world|not loaded)
+cmd fill {M1-16} 264 {M3-16} {M1+15} 295 {M3+15} minecraft:dirt replace minecraft:grass_block[snowy=false]
+wait 30 (Successfully filled|No blocks were filled|out of the world|not loaded)
+cmd fill {M1-16} 264 {M3-16} {M1+15} 295 {M3+15} minecraft:packed_ice replace minecraft:ice
+wait 30 (Successfully filled|No blocks were filled|out of the world|not loaded)
+cmd fill {M1-16} 296 {M3-16} {M1+15} 319 {M3+15} minecraft:snow_block replace minecraft:snow
+wait 30 (Successfully filled|No blocks were filled|out of the world|not loaded)
+cmd fill {M1-16} 296 {M3-16} {M1+15} 319 {M3+15} minecraft:dirt replace minecraft:grass_block[snowy=false]
+wait 30 (Successfully filled|No blocks were filled|out of the world|not loaded)
+cmd fill {M1-16} 296 {M3-16} {M1+15} 319 {M3+15} minecraft:packed_ice replace minecraft:ice
+wait 30 (Successfully filled|No blocks were filled|out of the world|not loaded)
+cmd forceload remove all
+wait 30 (Unmarked|No chunks|forceload)
+cmd locate biome minecraft:plains
+capture 300 The nearest .* is at \[(-?[0-9]+), (~|-?[0-9]+), (-?[0-9]+)\]
+cmd forceload add {M1-16} {M3-16} {M1+15} {M3+15}
+wait 120 (Marked|already)
+sleep 5
+cmd fill {M1-16} 40 {M3-16} {M1+15} 71 {M3+15} minecraft:snow_block replace minecraft:snow
+wait 30 (Successfully filled|No blocks were filled|out of the world|not loaded)
+cmd fill {M1-16} 40 {M3-16} {M1+15} 71 {M3+15} minecraft:dirt replace minecraft:grass_block[snowy=false]
+wait 30 (Successfully filled|No blocks were filled|out of the world|not loaded)
+cmd fill {M1-16} 40 {M3-16} {M1+15} 71 {M3+15} minecraft:packed_ice replace minecraft:ice
+wait 30 (Successfully filled|No blocks were filled|out of the world|not loaded)
+cmd fill {M1-16} 72 {M3-16} {M1+15} 103 {M3+15} minecraft:snow_block replace minecraft:snow
+wait 30 (Successfully filled|No blocks were filled|out of the world|not loaded)
+cmd fill {M1-16} 72 {M3-16} {M1+15} 103 {M3+15} minecraft:dirt replace minecraft:grass_block[snowy=false]
+wait 30 (Successfully filled|No blocks were filled|out of the world|not loaded)
+cmd fill {M1-16} 72 {M3-16} {M1+15} 103 {M3+15} minecraft:packed_ice replace minecraft:ice
+wait 30 (Successfully filled|No blocks were filled|out of the world|not loaded)
+cmd fill {M1-16} 104 {M3-16} {M1+15} 135 {M3+15} minecraft:snow_block replace minecraft:snow
+wait 30 (Successfully filled|No blocks were filled|out of the world|not loaded)
+cmd fill {M1-16} 104 {M3-16} {M1+15} 135 {M3+15} minecraft:dirt replace minecraft:grass_block[snowy=false]
+wait 30 (Successfully filled|No blocks were filled|out of the world|not loaded)
+cmd fill {M1-16} 104 {M3-16} {M1+15} 135 {M3+15} minecraft:packed_ice replace minecraft:ice
+wait 30 (Successfully filled|No blocks were filled|out of the world|not loaded)
+cmd fill {M1-16} 136 {M3-16} {M1+15} 167 {M3+15} minecraft:snow_block replace minecraft:snow
+wait 30 (Successfully filled|No blocks were filled|out of the world|not loaded)
+cmd fill {M1-16} 136 {M3-16} {M1+15} 167 {M3+15} minecraft:dirt replace minecraft:grass_block[snowy=false]
+wait 30 (Successfully filled|No blocks were filled|out of the world|not loaded)
+cmd fill {M1-16} 136 {M3-16} {M1+15} 167 {M3+15} minecraft:packed_ice replace minecraft:ice
+wait 30 (Successfully filled|No blocks were filled|out of the world|not loaded)
+cmd fill {M1-16} 168 {M3-16} {M1+15} 199 {M3+15} minecraft:snow_block replace minecraft:snow
+wait 30 (Successfully filled|No blocks were filled|out of the world|not loaded)
+cmd fill {M1-16} 168 {M3-16} {M1+15} 199 {M3+15} minecraft:dirt replace minecraft:grass_block[snowy=false]
+wait 30 (Successfully filled|No blocks were filled|out of the world|not loaded)
+cmd fill {M1-16} 168 {M3-16} {M1+15} 199 {M3+15} minecraft:packed_ice replace minecraft:ice
+wait 30 (Successfully filled|No blocks were filled|out of the world|not loaded)
+cmd fill {M1-16} 200 {M3-16} {M1+15} 231 {M3+15} minecraft:snow_block replace minecraft:snow
+wait 30 (Successfully filled|No blocks were filled|out of the world|not loaded)
+cmd fill {M1-16} 200 {M3-16} {M1+15} 231 {M3+15} minecraft:dirt replace minecraft:grass_block[snowy=false]
+wait 30 (Successfully filled|No blocks were filled|out of the world|not loaded)
+cmd fill {M1-16} 200 {M3-16} {M1+15} 231 {M3+15} minecraft:packed_ice replace minecraft:ice
+wait 30 (Successfully filled|No blocks were filled|out of the world|not loaded)
+cmd fill {M1-16} 232 {M3-16} {M1+15} 263 {M3+15} minecraft:snow_block replace minecraft:snow
+wait 30 (Successfully filled|No blocks were filled|out of the world|not loaded)
+cmd fill {M1-16} 232 {M3-16} {M1+15} 263 {M3+15} minecraft:dirt replace minecraft:grass_block[snowy=false]
+wait 30 (Successfully filled|No blocks were filled|out of the world|not loaded)
+cmd fill {M1-16} 232 {M3-16} {M1+15} 263 {M3+15} minecraft:packed_ice replace minecraft:ice
+wait 30 (Successfully filled|No blocks were filled|out of the world|not loaded)
+cmd fill {M1-16} 264 {M3-16} {M1+15} 295 {M3+15} minecraft:snow_block replace minecraft:snow
+wait 30 (Successfully filled|No blocks were filled|out of the world|not loaded)
+cmd fill {M1-16} 264 {M3-16} {M1+15} 295 {M3+15} minecraft:dirt replace minecraft:grass_block[snowy=false]
+wait 30 (Successfully filled|No blocks were filled|out of the world|not loaded)
+cmd fill {M1-16} 264 {M3-16} {M1+15} 295 {M3+15} minecraft:packed_ice replace minecraft:ice
+wait 30 (Successfully filled|No blocks were filled|out of the world|not loaded)
+cmd fill {M1-16} 296 {M3-16} {M1+15} 319 {M3+15} minecraft:snow_block replace minecraft:snow
+wait 30 (Successfully filled|No blocks were filled|out of the world|not loaded)
+cmd fill {M1-16} 296 {M3-16} {M1+15} 319 {M3+15} minecraft:dirt replace minecraft:grass_block[snowy=false]
+wait 30 (Successfully filled|No blocks were filled|out of the world|not loaded)
+cmd fill {M1-16} 296 {M3-16} {M1+15} 319 {M3+15} minecraft:packed_ice replace minecraft:ice
+wait 30 (Successfully filled|No blocks were filled|out of the world|not loaded)
+cmd forceload remove all
+wait 30 (Unmarked|No chunks|forceload)
+cmd locate biome #minecraft:has_structure/desert_pyramid
+capture 300 The nearest .* is at \[(-?[0-9]+), (~|-?[0-9]+), (-?[0-9]+)\]
+cmd forceload add {M1-16} {M3-16} {M1+15} {M3+15}
+wait 120 (Marked|already)
+sleep 5
+cmd fill {M1-16} 40 {M3-16} {M1+15} 71 {M3+15} minecraft:snow_block replace minecraft:snow
+wait 30 (Successfully filled|No blocks were filled|out of the world|not loaded)
+cmd fill {M1-16} 40 {M3-16} {M1+15} 71 {M3+15} minecraft:dirt replace minecraft:grass_block[snowy=false]
+wait 30 (Successfully filled|No blocks were filled|out of the world|not loaded)
+cmd fill {M1-16} 40 {M3-16} {M1+15} 71 {M3+15} minecraft:packed_ice replace minecraft:ice
+wait 30 (Successfully filled|No blocks were filled|out of the world|not loaded)
+cmd fill {M1-16} 72 {M3-16} {M1+15} 103 {M3+15} minecraft:snow_block replace minecraft:snow
+wait 30 (Successfully filled|No blocks were filled|out of the world|not loaded)
+cmd fill {M1-16} 72 {M3-16} {M1+15} 103 {M3+15} minecraft:dirt replace minecraft:grass_block[snowy=false]
+wait 30 (Successfully filled|No blocks were filled|out of the world|not loaded)
+cmd fill {M1-16} 72 {M3-16} {M1+15} 103 {M3+15} minecraft:packed_ice replace minecraft:ice
+wait 30 (Successfully filled|No blocks were filled|out of the world|not loaded)
+cmd fill {M1-16} 104 {M3-16} {M1+15} 135 {M3+15} minecraft:snow_block replace minecraft:snow
+wait 30 (Successfully filled|No blocks were filled|out of the world|not loaded)
+cmd fill {M1-16} 104 {M3-16} {M1+15} 135 {M3+15} minecraft:dirt replace minecraft:grass_block[snowy=false]
+wait 30 (Successfully filled|No blocks were filled|out of the world|not loaded)
+cmd fill {M1-16} 104 {M3-16} {M1+15} 135 {M3+15} minecraft:packed_ice replace minecraft:ice
+wait 30 (Successfully filled|No blocks were filled|out of the world|not loaded)
+cmd fill {M1-16} 136 {M3-16} {M1+15} 167 {M3+15} minecraft:snow_block replace minecraft:snow
+wait 30 (Successfully filled|No blocks were filled|out of the world|not loaded)
+cmd fill {M1-16} 136 {M3-16} {M1+15} 167 {M3+15} minecraft:dirt replace minecraft:grass_block[snowy=false]
+wait 30 (Successfully filled|No blocks were filled|out of the world|not loaded)
+cmd fill {M1-16} 136 {M3-16} {M1+15} 167 {M3+15} minecraft:packed_ice replace minecraft:ice
+wait 30 (Successfully filled|No blocks were filled|out of the world|not loaded)
+cmd fill {M1-16} 168 {M3-16} {M1+15} 199 {M3+15} minecraft:snow_block replace minecraft:snow
+wait 30 (Successfully filled|No blocks were filled|out of the world|not loaded)
+cmd fill {M1-16} 168 {M3-16} {M1+15} 199 {M3+15} minecraft:dirt replace minecraft:grass_block[snowy=false]
+wait 30 (Successfully filled|No blocks were filled|out of the world|not loaded)
+cmd fill {M1-16} 168 {M3-16} {M1+15} 199 {M3+15} minecraft:packed_ice replace minecraft:ice
+wait 30 (Successfully filled|No blocks were filled|out of the world|not loaded)
+cmd fill {M1-16} 200 {M3-16} {M1+15} 231 {M3+15} minecraft:snow_block replace minecraft:snow
+wait 30 (Successfully filled|No blocks were filled|out of the world|not loaded)
+cmd fill {M1-16} 200 {M3-16} {M1+15} 231 {M3+15} minecraft:dirt replace minecraft:grass_block[snowy=false]
+wait 30 (Successfully filled|No blocks were filled|out of the world|not loaded)
+cmd fill {M1-16} 200 {M3-16} {M1+15} 231 {M3+15} minecraft:packed_ice replace minecraft:ice
+wait 30 (Successfully filled|No blocks were filled|out of the world|not loaded)
+cmd fill {M1-16} 232 {M3-16} {M1+15} 263 {M3+15} minecraft:snow_block replace minecraft:snow
+wait 30 (Successfully filled|No blocks were filled|out of the world|not loaded)
+cmd fill {M1-16} 232 {M3-16} {M1+15} 263 {M3+15} minecraft:dirt replace minecraft:grass_block[snowy=false]
+wait 30 (Successfully filled|No blocks were filled|out of the world|not loaded)
+cmd fill {M1-16} 232 {M3-16} {M1+15} 263 {M3+15} minecraft:packed_ice replace minecraft:ice
+wait 30 (Successfully filled|No blocks were filled|out of the world|not loaded)
+cmd fill {M1-16} 264 {M3-16} {M1+15} 295 {M3+15} minecraft:snow_block replace minecraft:snow
+wait 30 (Successfully filled|No blocks were filled|out of the world|not loaded)
+cmd fill {M1-16} 264 {M3-16} {M1+15} 295 {M3+15} minecraft:dirt replace minecraft:grass_block[snowy=false]
+wait 30 (Successfully filled|No blocks were filled|out of the world|not loaded)
+cmd fill {M1-16} 264 {M3-16} {M1+15} 295 {M3+15} minecraft:packed_ice replace minecraft:ice
+wait 30 (Successfully filled|No blocks were filled|out of the world|not loaded)
+cmd fill {M1-16} 296 {M3-16} {M1+15} 319 {M3+15} minecraft:snow_block replace minecraft:snow
+wait 30 (Successfully filled|No blocks were filled|out of the world|not loaded)
+cmd fill {M1-16} 296 {M3-16} {M1+15} 319 {M3+15} minecraft:dirt replace minecraft:grass_block[snowy=false]
+wait 30 (Successfully filled|No blocks were filled|out of the world|not loaded)
+cmd fill {M1-16} 296 {M3-16} {M1+15} 319 {M3+15} minecraft:packed_ice replace minecraft:ice
+wait 30 (Successfully filled|No blocks were filled|out of the world|not loaded)
+cmd forceload remove all
+wait 30 (Unmarked|No chunks|forceload)

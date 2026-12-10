@@ -9,6 +9,56 @@
 серверные конфиги (`*-server.toml`) лежат в общей `config/`, а не в
 `world/serverconfig/`.
 
+## Уже применено в сборке
+
+| Файл | Параметр | Было → стало | Почему |
+|---|---|---|---|
+| `config/railways-untold/config.toml` | `[features]` `minBranchSpacing` | 150 → **1000** | Просили 2500, но допустимый диапазон 50–1000: значение вне диапазона NeoForge молча сбрасывает на 150. 1000 — максимум |
+| то же | `[features]` `maxActiveHeads` | 15 → 3 | |
+| то же | `[features]` `maxBranchDepth` | 3 → 1 | |
+| `config/sereneseasons/seasons.toml` | `[time_settings]` `starting_sub_season` | 1 → 11 (Mid Winter) | Зима с момента создания мира |
+| `kubejs/data/` | датапак «вечная зима» | — | Генерируется `scripts/gen-winter-datapack.sh`, см. ниже |
+
+Если веток всё ещё много при `minBranchSpacing = 1000`: `branchesEnabled = false`
+(только магистрали) или `recursiveBranchingEnabled = false`.
+
+## Датапак «вечная зима» — `kubejs/data/` (генерируется)
+
+`scripts/gen-winter-datapack.sh` берёт JSON всех биомов overworld из ванили и
+модов (Terralith переопределяет список биомов overworld через
+`worldgen/multi_noise_biome_source_parameter_list/overworld.json`), ставит
+`temperature = -0.5`, `has_precipitation = true`, пишет теги `c:is_snowy`,
+`c:is_cold`, `minecraft:has_structure/village_snowy` (все, кроме водных) и
+пустые `village_plains/desert/savanna/taiga`. **Перезапускать после
+добавления/обновления модов с биомами** (Terralith и т.п.), затем `pack-tester`.
+Проверка: `scripts/test-server.sh --script scripts/scenarios/winter-check.txt`
+и `scripts/scenarios/winter-report.sh`.
+
+Последствия: океаны и реки замерзают сверху (`freeze_top_layer`), осадки везде —
+снег. Жители деревень выглядят по типу биома (тег
+`lithostitched:has_villager_type/*`), хотя дома — снежной деревни.
+
+**Cold Sweat не видит новую температуру ванильных биомов:** в
+`config/coldsweat/world.toml` → `[Biomes]` → `"Biome Temperatures"` у него свои
+значения для ванильных биомов (например, `["minecraft:plains", 52, 84, "F"]`),
+они перекрывают температуру биома. Биомы Terralith там не перечислены — для них
+Cold Sweat берёт температуру из нашего датапака. Чтобы холод был одинаковым
+везде: очистить список (`"Biome Temperatures" = []`) или поставить свои значения.
+
+## Terralith / Tectonic / Snow Under Trees / Chunky
+
+- Terralith 2.6.2 (NeoForge, требует Lithostitched) **закреплён** (`pin`): packwiz
+  иначе выбирает старую универсальную 2.5.8; переход между ними ломает мир.
+  Опционально в Terralith: пакет `disable.skylands` (летающие острова выключены).
+- Tectonic: конфиг появится после первого запуска клиента/сервера
+  (`config/tectonic.json` — по данным исследователя, проверить). Не включать
+  категорию Experimental (несовместима с аппаратным ускорением C2ME). Есть пресеты,
+  в т.ч. «Frozen Wasteland» и опция `River Ice`.
+- Snow Under Trees: опции `enable_biome_feature`, `enable_when_snowing`,
+  `filtered_biomes` (файл проверить после запуска).
+- Chunky (только сервер): прегенерация `chunky radius <блоки>`, `chunky start`;
+  замеры — `docs/perf-notes.md`.
+
 ## Railways Untold — `config/railways-untold/config.toml`
 
 Генерация путей начинается **при первом входе игрока** в мир (не при старте
@@ -75,8 +125,8 @@ Cold Sweat, перед использованием проверить на те
   `doSeasonCycle`. Проверено в тестовом мире: в `level.dat` `doSeasonCycle = false`.
   Команды: `/season lock`, `/season cycle off`.
 - Подстраховка средствами Serene Seasons — `config/sereneseasons/seasons.toml`:
-  - `[time_settings]` → `starting_sub_season = 11` (11 = Mid Winter; сейчас `1` —
-    Early Spring), чтобы мир был зимним с самого создания, до первого входа;
+  - `[time_settings]` → `starting_sub_season = 11` (11 = Mid Winter) — **применено**,
+    мир зимний с самого создания, до первого входа;
   - `[weather_settings]` → `generate_snow_ice = true` (уже так);
   - `[[season_properties]]` с `season = "MID_WINTER"`: `melt_rolls = 0`,
     `melt_percent = 0.0` — снег не тает (уже так); `biome_temp_adjustment = -0.8`;
