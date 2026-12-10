@@ -1,11 +1,16 @@
 # Релиз сборки: при пуше тега v* собирает файлы и выкладывает релиз.
-#   WinterTrain-<версия>.mrpack       — для Modrinth App и других лаунчеров с .mrpack
-#   WinterTrain-Prism-<версия>.zip    — инстанс Prism с автообновлением при запуске
-#   WinterTrain-updater.zip           — обновить-сборку.bat + packwiz-installer-bootstrap.jar
-# Инстанс Prism и updater берут pack.toml из ветки `release`; этот workflow
-# передвигает её на выпущенный тег — друзьям приходят только релизы, не master.
-# Ручной запуск (workflow_dispatch) — только сборка файлов (артефакт), без
-# релиза и без сдвига `release`.
+#   WinterTrain-<версия>.mrpack         — для Modrinth App и других лаунчеров с .mrpack
+#   WinterTrain-Prism-<версия>.zip      — инстанс Prism с автообновлением при запуске
+#   WinterTrain-updater[-<версия>].zip  — обновить-сборку.bat + packwiz-installer-bootstrap.jar
+#
+# Канал обновлений — ветка, из которой инстанс Prism и updater берут pack.toml:
+#   - нет файла release/channel → канал `release` (основная сборка): workflow
+#     передвигает ветку `release` на тег, релиз обычный;
+#   - release/channel = имя ветки (напр. exp/vanilla-terrain) → экспериментальный
+#     канал: pack.toml берётся из этой ветки (каждый push в неё сразу доходит до
+#     тестеров), релиз — prerelease, ветку `release` workflow НЕ трогает.
+# Имя инстанса Prism = name из pack.toml (у экспериментов уникальное).
+# Ручной запуск (workflow_dispatch) — только сборка файлов (артефакт).
 name: Release
 
 on:
@@ -24,8 +29,6 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    env:
-      RELEASE_BRANCH: release
     steps:
       - uses: actions/checkout@v4
         with:
@@ -41,18 +44,32 @@ jobs:
           go install github.com/packwiz/packwiz@latest
           echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
 
-      - name: Версии из pack.toml
+      - name: Версии и канал
         id: v
         run: |
           get() { sed -n "s/^$1 *= *\"\(.*\)\"/\1/p" pack.toml | head -1; }
-          VERSION="$(get version)"; MC="$(get minecraft)"; NEO="$(get neoforge)"
-          [ -n "$VERSION" ] && [ -n "$MC" ] && [ -n "$NEO" ] || { echo "::error::не прочитать версии из pack.toml"; exit 1; }
-          if [ "$GITHUB_REF_TYPE" = tag ] && [ "$GITHUB_REF_NAME" != "v$VERSION" ]; then
-            echo "::error::тег $GITHUB_REF_NAME, а в pack.toml version = $VERSION"; exit 1
+          NAME="$(get name)"; VERSION="$(get version)"; MC="$(get minecraft)"; NEO="$(get neoforge)"
+          [ -n "$NAME" ] && [ -n "$VERSION" ] && [ -n "$MC" ] && [ -n "$NEO" ] || { echo "::error::не прочитать name/версии из pack.toml"; exit 1; }
+          CHANNEL="release"
+          [ -f release/channel ] && CHANNEL="$(tr -d ' \r\n' < release/channel)"
+          if [ "$GITHUB_REF_TYPE" = tag ]; then
+            [ "$GITHUB_REF_NAME" = "v$VERSION" ] || { echo "::error::тег $GITHUB_REF_NAME, а в pack.toml version = $VERSION"; exit 1; }
+            if [ "$CHANNEL" = release ]; then
+              case "$VERSION" in *-*) echo "::error::версия $VERSION с суффиксом, а канал release — для эксперимента нужен release/channel"; exit 1 ;; esac
+            else
+              git fetch -q origin "refs/heads/$CHANNEL:refs/remotes/origin/$CHANNEL" \
+                || { echo "::error::ветки $CHANNEL нет на GitHub — сначала git push origin $CHANNEL"; exit 1; }
+              git merge-base --is-ancestor "$GITHUB_SHA" "origin/$CHANNEL" \
+                || { echo "::error::тег не в ветке $CHANNEL — тестеры получили бы другую сборку"; exit 1; }
+            fi
           fi
-          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
-          echo "mc=$MC" >> "$GITHUB_OUTPUT"
-          echo "neo=$NEO" >> "$GITHUB_OUTPUT"
+          if [ "$CHANNEL" = release ]; then PRE=false; UPD="WinterTrain-updater.zip"
+          else PRE=true; UPD="WinterTrain-updater-${VERSION}.zip"; fi
+          {
+            echo "name=$NAME"; echo "version=$VERSION"; echo "mc=$MC"; echo "neo=$NEO"
+            echo "channel=$CHANNEL"; echo "prerelease=$PRE"; echo "updater=$UPD"
+          } >> "$GITHUB_OUTPUT"
+          echo "Сборка «$NAME» $VERSION, канал $CHANNEL, prerelease=$PRE"
 
       - name: index.toml актуален
         run: |
@@ -64,21 +81,24 @@ jobs:
 
       - name: Сборка файлов
         env:
+          NAME: ${{ steps.v.outputs.name }}
           VERSION: ${{ steps.v.outputs.version }}
           MC: ${{ steps.v.outputs.mc }}
           NEO: ${{ steps.v.outputs.neo }}
+          CHANNEL: ${{ steps.v.outputs.channel }}
+          UPD: ${{ steps.v.outputs.updater }}
         run: |
-          PACK_URL="https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/${RELEASE_BRANCH}/pack.toml"
+          PACK_URL="https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/${CHANNEL}/pack.toml"
           mkdir -p dist build
           packwiz modrinth export -o "dist/WinterTrain-${VERSION}.mrpack"
           curl -fsSL --retry 3 -o build/packwiz-installer-bootstrap.jar \
             https://github.com/packwiz/packwiz-installer-bootstrap/releases/latest/download/packwiz-installer-bootstrap.jar
           # zip через Python: имена в UTF-8 с флагом (кириллица в Проводнике)
-          python3 - "$PACK_URL" "$VERSION" "$MC" "$NEO" <<'PY'
+          python3 - "$PACK_URL" "$VERSION" "$MC" "$NEO" "$NAME" "$UPD" <<'PY'
           import sys, zipfile
-          url, ver, mc, neo = sys.argv[1:]
+          url, ver, mc, neo, name, upd = sys.argv[1:]
           sub = lambda s: (s.replace("@PACK_URL@", url).replace("@MC_VERSION@", mc)
-                            .replace("@NEOFORGE_VERSION@", neo))
+                            .replace("@NEOFORGE_VERSION@", neo).replace("@PACK_NAME@", name))
           def text(p):
               with open(p, "rb") as f:
                   return sub(f.read().decode("utf-8")).encode("utf-8")
@@ -89,14 +109,14 @@ jobs:
               zf.writestr("mmc-pack.json", text("release/prism/mmc-pack.json"))
               zf.writestr("minecraft/packwiz-installer-bootstrap.jar", jar)
           bat = "обновить-сборку.bat"
-          with zipfile.ZipFile("dist/WinterTrain-updater.zip", "w", z) as zf:
+          with zipfile.ZipFile(f"dist/{upd}", "w", z) as zf:
               zf.writestr(bat, text(f"release/updater/{bat}"))
               zf.writestr("packwiz-installer-bootstrap.jar", jar)
           PY
           for f in dist/*.zip; do echo "== $f"; unzip -l "$f"; done
-          unzip -p "dist/WinterTrain-Prism-${VERSION}.zip" instance.cfg | grep PreLaunchCommand
+          unzip -p "dist/WinterTrain-Prism-${VERSION}.zip" instance.cfg | grep -E '^(name|PreLaunchCommand)='
           if { unzip -p "dist/WinterTrain-Prism-${VERSION}.zip" instance.cfg mmc-pack.json;
-               unzip -p dist/WinterTrain-updater.zip '*.bat'; } | grep -q '@[A-Z_]\+@'; then
+               unzip -p "dist/${UPD}" '*.bat'; } | grep -q '@[A-Z_]\+@'; then
             echo "::error::не подставлен шаблон @...@"; exit 1
           fi
           ls -la dist
@@ -107,26 +127,37 @@ jobs:
           path: dist/
 
       - name: Ветка release → тег
-        if: github.ref_type == 'tag'
-        run: git push --force origin "HEAD:refs/heads/${RELEASE_BRANCH}"
+        if: github.ref_type == 'tag' && steps.v.outputs.channel == 'release'
+        run: git push --force origin "HEAD:refs/heads/release"
 
       - name: Релиз
         if: github.ref_type == 'tag'
         env:
           GH_TOKEN: ${{ github.token }}
+          NAME: ${{ steps.v.outputs.name }}
           VERSION: ${{ steps.v.outputs.version }}
+          CHANNEL: ${{ steps.v.outputs.channel }}
+          PRE: ${{ steps.v.outputs.prerelease }}
+          UPD: ${{ steps.v.outputs.updater }}
         run: |
           PREV="$(git describe --tags --abbrev=0 "${GITHUB_REF_NAME}^" 2>/dev/null || true)"
           {
+            if [ "$PRE" = true ]; then
+              echo "> **Экспериментальная сборка** (ветка \`$CHANNEL\`). Ставится отдельным инстансом «$NAME» и"
+              echo "> обновляется из ветки \`$CHANNEL\`, основной сборке не мешает. Подробности — README ветки:"
+              echo "> https://github.com/${GITHUB_REPOSITORY}/blob/${CHANNEL}/README.md"
+              echo
+            fi
             echo "Minecraft ${{ steps.v.outputs.mc }}, NeoForge ${{ steps.v.outputs.neo }}. Как установить — README."
             echo
             echo "| Файл | Для чего |"
             echo "|---|---|"
             echo "| \`WinterTrain-Prism-${VERSION}.zip\` | Prism Launcher (рекомендуется): импорт, сборка обновляется сама при каждом запуске |"
             echo "| \`WinterTrain-${VERSION}.mrpack\` | Modrinth App и другие лаунчеры с .mrpack (обновление — новый .mrpack) |"
-            echo "| \`WinterTrain-updater.zip\` | Любой другой лаунчер: \`обновить-сборку.bat\` в папке игры |"
+            echo "| \`${UPD}\` | Любой другой лаунчер: \`обновить-сборку.bat\` в папке игры |"
             echo
             echo "### Изменения"
             if [ -n "$PREV" ]; then git log --format='- %s' "$PREV..HEAD"; else echo "- Первый выпуск"; fi
           } > notes.md
-          gh release create "$GITHUB_REF_NAME" dist/* --title "Winter Train ${VERSION}" --notes-file notes.md
+          FLAGS=""; [ "$PRE" = true ] && FLAGS="--prerelease --latest=false"
+          gh release create "$GITHUB_REF_NAME" dist/* --title "$NAME $VERSION" --notes-file notes.md $FLAGS
