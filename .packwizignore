@@ -1,6 +1,7 @@
 # Не включать в сборку (служебные файлы репозитория)
 tools/
 .claude/
+docs/
 scripts/
 test-server/
 CLAUDE.md

@@ -1,7 +1,9 @@
 #!/usr/bin/env bash
 # Тестовый запуск выделенного сервера NeoForge со сборкой packwiz.
 #
-#   scripts/test-server.sh [--keep-world] [--timeout СЕК]
+#   scripts/test-server.sh [--keep-world] [--timeout СЕК] [--linger СЕК]
+#   --linger: сколько секунд серверу поработать после "Done (" до остановки
+#             (для модов, которые что-то делают уже в запущенном мире)
 #
 # 1. Ставит NeoForge-сервер в test-server/ (если не стоит или сменилась версия).
 # 2. Раздаёт сборку через `packwiz serve` и ставит серверные моды packwiz-installer'ом.
@@ -24,13 +26,15 @@ GAME_PORT=25599
 TIMEOUT=600          # 10 минут на "Done ("
 STOP_TIMEOUT=90      # сколько ждать завершения после "stop"
 KEEP_WORLD=0
+LINGER=0
 MEMORY="${TEST_SERVER_MEMORY:-4G}"
 
 while [[ $# -gt 0 ]]; do
     case "$1" in
         --keep-world) KEEP_WORLD=1 ;;
+        --linger) LINGER="$2"; shift ;;
         --timeout) TIMEOUT="$2"; shift ;;
-        -h|--help) sed -n '2,11p' "$0"; exit 0 ;;
+        -h|--help) sed -n '2,13p' "$0"; exit 0 ;;
         *) echo "Неизвестный аргумент: $1" >&2; exit 2 ;;
     esac
     shift
@@ -168,7 +172,12 @@ STARTUP_TIME=$((SECONDS - RUN_START))
 DONE_LINE="$(grep -m1 -o 'Done ([0-9.,]*s)' "$CONSOLE" 2>/dev/null)"
 
 if [[ $STATUS == done ]]; then
-    step "Сервер запустился за ${STARTUP_TIME}с ($DONE_LINE), останавливаю"
+    step "Сервер запустился за ${STARTUP_TIME}с ($DONE_LINE)"
+    if (( LINGER > 0 )); then
+        step "Сервер работает ещё ${LINGER}с (--linger)"
+        for _ in $(seq 1 "$LINGER"); do kill -0 "$JAVA_PID" 2>/dev/null || break; sleep 1; done
+    fi
+    if kill -0 "$JAVA_PID" 2>/dev/null; then step "Останавливаю сервер"; else STATUS=exited; fi
     touch stopflag
     for _ in $(seq 1 "$STOP_TIMEOUT"); do
         kill -0 "$JAVA_PID" 2>/dev/null || break
