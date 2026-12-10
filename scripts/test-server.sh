@@ -211,8 +211,42 @@ section "Ошибки миксинов" \
     'MixinApplyError|InvalidMixinException|MixinTransformerError|InvalidInjectionException|Mixin (apply|prepare)[^ ]* .*failed|Critical injection failure|MixinTargetAlreadyLoadedException'
 section "Недостающие/несовместимые зависимости" \
     'Missing or unsupported mandatory dependencies|requires .* (or above|or below|any version|between)|is not installed|is incompatible with|ModLoadingException|Mod loading (has )?failed|Found duplicate mods|DuplicateModsFound'
-section "Клиентские моды/классы на сервере" \
-    'invalid dist DEDICATED_SERVER|Attempted to load class net/minecraft/client|NoClassDefFoundError: net/minecraft/client|ClassNotFoundException: net\.minecraft\.client|RuntimeDistCleaner'
+# Попытки загрузить клиентский класс на сервере. Если это миксин и Mixin тут же
+# пишет "@Mixin target ... was not found ... from mod X" — цель штатно
+# пропущена (например, клиентский модуль C2ME): только предупреждение.
+# Любая другая попытка (код мода грузит клиентский класс) — падение.
+DIST_EVENTS="$(awk '
+    { line[NR] = $0 }
+    END {
+        for (i = 1; i <= NR; i++) {
+            if (line[i] ~ /RuntimeDistCleaner.*invalid dist DEDICATED_SERVER/) {
+                cls = line[i]; sub(/.*Attempted to load class /, "", cls); sub(/ for invalid dist.*/, "", cls)
+            } else if (line[i] ~ /\[mixin\/\]: Error loading class: net\/minecraft\/client\//) {
+                cls = line[i]; sub(/.*Error loading class: /, "", cls); sub(/ .*/, "", cls)
+            } else continue
+            mod = ""
+            for (j = i + 1; j <= i + 3 && j <= NR; j++)
+                if (match(line[j], /@Mixin target .* was not found .* from mod [^ ]+/)) {
+                    mod = line[j]; sub(/.* from mod /, "", mod); sub(/[ \r].*/, "", mod); break
+                }
+            if (mod != "") print "SKIP " mod " " cls; else print "FATAL " cls
+        }
+    }' "$LOG" 2>/dev/null)"
+DIST_FATAL="$(grep '^FATAL ' <<< "$DIST_EVENTS" | sed 's/^FATAL /Attempted to load class /' | sort -u)"
+DIST_SKIP="$(grep '^SKIP ' <<< "$DIST_EVENTS" | sort -u | awk '{m[$2] = m[$2] (m[$2] ? ", " : "") $3} END {for (k in m) print k ": " m[k]}' | sort)"
+CLIENT_HITS="$( { printf '%s\n' "$DIST_FATAL"; grep -h -E 'NoClassDefFoundError: net/minecraft/client|ClassNotFoundException: net\.minecraft\.client' "$LOG" "$CONSOLE" 2>/dev/null \
+    | grep -v '\[mixin/\]: Error loading class: ' | tr -d '\r' | sed -E 's/^\[[^]]*\] \[[^]]*\] \[[^]]*\]: //; s/^[[:space:]]+//'; } | grep -v '^$' | sort -u | head -15)"
+if [[ -n "$CLIENT_HITS" ]]; then
+    FAIL=1
+    REPORT+="${RED}✗ Клиентские моды/классы на сервере ($(wc -l <<< "$CLIENT_HITS")):${RESET}"$'\n'
+    REPORT+="$(cut -c1-300 <<< "$CLIENT_HITS" | sed 's/^/    /')"$'\n'
+else
+    REPORT+="${GREEN}✓ Клиентские моды/классы на сервере: нет${RESET}"$'\n'
+fi
+if [[ -n "$DIST_SKIP" ]]; then
+    REPORT+="${YELLOW}! Клиентские миксины пропущены на сервере (не критично):${RESET}"$'\n'
+    REPORT+="$(sed 's/^/    /' <<< "$DIST_SKIP")"$'\n'
+fi
 section "Исключения в ERROR/FATAL" \
     '/(ERROR|FATAL)\].*(Exception|Error:)' 0
 
