@@ -1,7 +1,14 @@
 #!/usr/bin/env bash
 # Тестовый запуск выделенного сервера NeoForge со сборкой packwiz.
 #
-#   scripts/test-server.sh [--keep-world] [--timeout СЕК] [--linger СЕК] [--script ФАЙЛ]
+#   scripts/test-server.sh [--keep-world] [--no-bench] [--timeout СЕК] [--linger СЕК] [--script ФАЙЛ]
+#   Бенчмарк (по умолчанию; --no-bench отключает): мир с фиксированным сидом
+#             BENCH_SEED, сразу после "Done (" Chunky генерирует радиус
+#             BENCH_RADIUS (500) блоков от спавна, параллельно spark profiler
+#             (--thread *, только в файл, загрузка в интернет заблокирована).
+#             Итог — строка в perf/history.csv, профиль — perf/profiles/;
+#             падение чанков/с больше BENCH_DROP_PCT (20) % = предупреждение.
+#   Память сервера: TEST_SERVER_MEMORY (по умолчанию 8G) — -Xmx каждый запуск.
 #   --script: сценарий после "Done (" — строки:
 #               cmd <команда>              отправить команду; {M1+16} — арифметика
 #                                          с группами последнего capture (M1..M9)
@@ -36,15 +43,23 @@ KEEP_WORLD=0
 LINGER=0
 SCRIPT_FILE=""
 SCRIPT_FAIL=0
-MEMORY="${TEST_SERVER_MEMORY:-4G}"
+MEMORY="${TEST_SERVER_MEMORY:-8G}"
+BENCH=1
+BENCH_SEED="${BENCH_SEED:-20261210}"
+BENCH_RADIUS="${BENCH_RADIUS:-500}"
+BENCH_TIMEOUT="${BENCH_TIMEOUT:-1200}"
+BENCH_DROP_PCT="${BENCH_DROP_PCT:-20}"
+BENCH_FAIL=0
+BENCH_SUMMARY=""
 
 while [[ $# -gt 0 ]]; do
     case "$1" in
         --keep-world) KEEP_WORLD=1 ;;
+        --no-bench) BENCH=0 ;;
         --linger) LINGER="$2"; shift ;;
         --script) SCRIPT_FILE="$(cd "$(dirname "$2")" && pwd)/$(basename "$2")"; [[ -f "$SCRIPT_FILE" ]] || { echo "Нет файла $2" >&2; exit 2; }; shift ;;
         --timeout) TIMEOUT="$2"; shift ;;
-        -h|--help) sed -n '2,21p' "$0"; exit 0 ;;
+        -h|--help) sed -n '2,29p' "$0"; exit 0 ;;
         *) echo "Неизвестный аргумент: $1" >&2; exit 2 ;;
     esac
     shift
@@ -144,13 +159,38 @@ echo "eula=true" > eula.txt
 if [[ ! -f server.properties ]]; then
     printf 'server-port=%s\nmotd=packwiz test server\nspawn-protection=0\n' "$GAME_PORT" > server.properties
 fi
-if ! grep -q -- '-Xmx' user_jvm_args.txt 2>/dev/null; then
-    echo "-Xmx$MEMORY" >> user_jvm_args.txt
-fi
+# Память — явно каждый запуск, чтобы замеры были сравнимы
+touch user_jvm_args.txt
+# убрать прежние -Xmx, в т.ч. приклеенные к последней строке-комментарию
+# (у файла от установщика NeoForge нет перевода строки в конце)
+sed -i -E '/^-Xmx/d; s/^(#.*[^ ])-Xmx[0-9]+[KkMmGg]\r?$/\1/' user_jvm_args.txt
+[[ -z "$(tail -c1 user_jvm_args.txt)" ]] || echo >> user_jvm_args.txt
+echo "-Xmx$MEMORY" >> user_jvm_args.txt
 if [[ $KEEP_WORLD -eq 0 && -d world ]]; then
     step "Удаление старого мира (флаг --keep-world, чтобы сохранить)"
     rm -rf world
 fi
+# Бенчмарк имеет смысл только на новом мире с одним и тем же сидом
+if [[ $BENCH -eq 1 && -d world ]]; then
+    warn "Бенчмарк пропущен: мир уже есть (--keep-world) — замер был бы несравним"
+    BENCH=0
+fi
+touch server.properties
+sed -i '/^level-seed=/d' server.properties
+if [[ $BENCH -eq 1 ]]; then echo "level-seed=$BENCH_SEED" >> server.properties
+else echo "level-seed=" >> server.properties; fi
+# spark: только локальные файлы — адреса загрузки ведут в никуда (127.0.0.1:9);
+# фоновый профайлер выключен, чтобы не влиять на замеры.
+mkdir -p config/spark
+cat > config/spark/config.json <<'EOF'
+{
+  "_header": "test-server.sh: загрузка в интернет заблокирована (bytebin/bytesocks -> 127.0.0.1:9)",
+  "backgroundProfiler": false,
+  "bytebinUrl": "http://127.0.0.1:9/",
+  "bytesocksHost": "127.0.0.1:9",
+  "viewerUrl": "http://127.0.0.1:9/"
+}
+EOF
 
 if [[ $IS_WINDOWS -eq 1 ]]; then ARGS_FILE="libraries/net/neoforged/neoforge/$NEO_VERSION/win_args.txt"
 else ARGS_FILE="libraries/net/neoforged/neoforge/$NEO_VERSION/unix_args.txt"; fi
@@ -201,6 +241,89 @@ run_script() {
     done < "$1"
 }
 
+# console_wait ОТ ТАЙМАУТ РЕГУЛЯРКА — ждать строку в консоли после строки ОТ;
+# найденная строка — в HIT. 1 — таймаут или сервер завершился.
+console_wait() {
+    local from="$1" to="$2" re="$3" start=$SECONDS
+    while :; do
+        HIT="$(tail -n +"$((from + 1))" "$CONSOLE" | grep -a -m1 -E -- "$re" | tr -d '\r')"
+        [[ -n "$HIT" ]] && return 0
+        kill -0 "$JAVA_PID" 2>/dev/null || { warn "сервер завершился в ожидании: $re"; return 1; }
+        (( SECONDS - start >= to )) && { warn "таймаут ${to}с в ожидании: $re"; return 1; }
+        sleep 0.5
+    done
+}
+
+# Бенчмарк: Chunky BENCH_RADIUS от спавна + spark profiler; каждые 5 с
+# /neoforge tps (средний MSPT за 100 тиков) и /spark tps (макс. тик за 10 с).
+PERF_DIR="$ROOT/perf"
+HISTORY="$PERF_DIR/history.csv"
+BENCH_PROFILE=""
+run_bench() {
+    local from t0 last end chunks h m s gen cps mspt worst samples commit row prev
+    step "Бенчмарк: Chunky радиус $BENCH_RADIUS, сид $BENCH_SEED, spark profiler (-Xmx$MEMORY)"
+    from=$(wc -l < "$CONSOLE"); send_cmd "spark profiler start --thread *"
+    console_wait "$from" 60 'Profiler is now running' || return 1
+    from=$(wc -l < "$CONSOLE")
+    send_cmd "chunky world minecraft:overworld"; send_cmd "chunky spawn"; send_cmd "chunky radius $BENCH_RADIUS"
+    console_wait "$from" 30 "Radius changed to $BENCH_RADIUS" || return 1
+    from=$(wc -l < "$CONSOLE"); send_cmd "chunky start"; t0=$SECONDS; last=$SECONDS
+    while :; do
+        tail -n +"$((from + 1))" "$CONSOLE" | grep -a -q 'Task finished for minecraft:overworld' && break
+        kill -0 "$JAVA_PID" 2>/dev/null || { warn "сервер завершился во время генерации"; return 1; }
+        (( SECONDS - t0 >= BENCH_TIMEOUT )) && { warn "генерация не уложилась в ${BENCH_TIMEOUT}с"; return 1; }
+        if (( SECONDS - last >= 5 )); then send_cmd "neoforge tps"; send_cmd "spark tps"; last=$SECONDS; fi
+        sleep 0.5
+    done
+    end=$(wc -l < "$CONSOLE")
+    send_cmd "spark profiler stop --save-to-file"
+    if console_wait "$end" 120 'Data has been written to: '; then
+        BENCH_PROFILE="${HIT##*Data has been written to: }"
+    else
+        warn "spark не сохранил профиль"
+    fi
+
+    # Разбор: строки консоли от "chunky start" до "Task finished"
+    read -r chunks h m s mspt worst samples < <(sed -n "$((from + 1)),${end}p" "$CONSOLE" | tr -d '\r' | awk '
+        match($0, /Processed: [0-9]+ chunks \(100[.,]00%\), Total time: [0-9]+:[0-9]+:[0-9]+/) {
+            t = substr($0, RSTART, RLENGTH); gsub(/[^0-9:]+/, " ", t); split(t, a, /[ :]+/)
+            ch = a[2]; hh = a[5]; mm = a[6]; ss = a[7] }
+        match($0, /Overworld: [0-9.]+ TPS \([0-9.]+ ms\/tick\)/) {
+            t = substr($0, RSTART, RLENGTH); sub(/.*\(/, "", t); sub(/ ms.*/, "", t); sum += t; n++ }
+        match($0, /[0-9.]+\/[0-9.]+\/[0-9.]+\/[0-9.]+;/) {
+            t = substr($0, RSTART, RLENGTH - 1); split(t, b, "/"); if (b[4] + 0 > w) w = b[4] + 0 }
+        END { printf "%s %s %s %s %.1f %.1f %d\n", ch, hh, mm, ss, (n ? sum / n : 0), w, n }')
+    [[ -n "$chunks" ]] || { warn "нет итоговой строки Chunky"; return 1; }
+    gen=$(( 10#$h * 3600 + 10#$m * 60 + 10#$s )); (( gen > 0 )) || gen=1
+    cps=$(awk -v c="$chunks" -v g="$gen" 'BEGIN { printf "%.1f", c / g }')
+
+    commit="$(git -C "$ROOT" rev-parse --short HEAD 2>/dev/null || echo none)"
+    [[ -n "$(git -C "$ROOT" status --porcelain -- . ':!perf' 2>/dev/null)" ]] && commit+="-dirty"
+    mkdir -p "$PERF_DIR/profiles"
+    if [[ -n "$BENCH_PROFILE" && -f "$(cygpath -u "$BENCH_PROFILE" 2>/dev/null || echo "$BENCH_PROFILE")" ]]; then
+        local dst="$PERF_DIR/profiles/$(date +%Y-%m-%d_%H-%M)-$commit.sparkprofile"
+        mv "$(cygpath -u "$BENCH_PROFILE" 2>/dev/null || echo "$BENCH_PROFILE")" "$dst" && BENCH_PROFILE="perf/profiles/$(basename "$dst")"
+    fi
+    [[ -f "$HISTORY" ]] || echo "date,commit,chunks_per_sec,mean_mspt_ms,worst_tick_ms,gen_time_s,chunks,radius,seed,memory,mods,profile" > "$HISTORY"
+    # прошлый прогон с теми же условиями (радиус, сид, память)
+    prev="$(awk -F, -v r="$BENCH_RADIUS" -v sd="$BENCH_SEED" -v mem="$MEMORY" \
+        'NR > 1 && $8 == r && $9 == sd && $10 == mem { p = $3 } END { print p }' "$HISTORY")"
+    row="$(date '+%Y-%m-%d %H:%M'),$commit,$cps,$mspt,$worst,$gen,$chunks,$BENCH_RADIUS,$BENCH_SEED,$MEMORY,$MOD_COUNT,$BENCH_PROFILE"
+    echo "$row" >> "$HISTORY"
+
+    BENCH_SUMMARY="Бенчмарк: ${cps} чанков/с (${chunks} чанков за ${gen}с), MSPT ср. ${mspt} мс, худший тик ${worst} мс (замеров: $samples)"
+    if [[ -n "$prev" ]]; then
+        local diff; diff=$(awk -v p="$prev" -v c="$cps" 'BEGIN { printf "%+.1f", (c - p) / p * 100 }')
+        BENCH_SUMMARY+=$'\n'"  прошлый прогон: ${prev} чанков/с → ${diff}%"
+        if awk -v d="$diff" -v lim="$BENCH_DROP_PCT" 'BEGIN { exit !(-d > lim) }'; then
+            BENCH_SUMMARY+=$'\n'"${YELLOW}[!] ПРЕДУПРЕЖДЕНИЕ: генерация медленнее прошлого прогона на ${diff#-}% (порог ${BENCH_DROP_PCT}%) — профиль: ${BENCH_PROFILE:-нет}${RESET}"
+        fi
+    else
+        BENCH_SUMMARY+=$'\n'"  прошлых прогонов с теми же условиями нет"
+    fi
+    echo "    $BENCH_SUMMARY"
+}
+
 step "Запуск сервера (таймаут ${TIMEOUT}с)"
 RUN_START=$SECONDS
 # stdin сервера: построчно пересылает новые строки из .cmd-queue (send_cmd) и
@@ -227,6 +350,7 @@ DONE_LINE="$(grep -m1 -o 'Done ([0-9.,]*s)' "$CONSOLE" 2>/dev/null)"
 
 if [[ $STATUS == done ]]; then
     step "Сервер запустился за ${STARTUP_TIME}с ($DONE_LINE)"
+    if [[ $BENCH -eq 1 ]]; then run_bench || BENCH_FAIL=1; fi
     if [[ -n "$SCRIPT_FILE" ]]; then
         step "Сценарий $(basename "$SCRIPT_FILE")"
         run_script "$SCRIPT_FILE" || SCRIPT_FAIL=1
@@ -339,6 +463,9 @@ case "$STATUS" in
              REPORT+="$(grep -v -E '^[[:space:]]+(at |\.\.\. [0-9]+ more)' "$CONSOLE" | tail -12 | cut -c1-300 | sed 's/^/    /')"$'\n' ;;
     timeout) FAIL=1; REPORT+="${RED}✗ Таймаут ${TIMEOUT}с без \"Done (\"${RESET}"$'\n' ;;
 esac
+if [[ $BENCH_FAIL -eq 1 ]]; then
+    FAIL=1; REPORT+="${RED}✗ Бенчмарк не выполнен (см. вывод выше)${RESET}"$'\n'
+fi
 if [[ $SCRIPT_FAIL -eq 1 ]]; then
     FAIL=1; REPORT+="${RED}✗ Сценарий --script не выполнен (см. вывод выше)${RESET}"$'\n'
 fi
@@ -352,6 +479,7 @@ else
     echo "Время до остановки: ${STARTUP_TIME}с, всего: $((SECONDS - TOTAL_START))с"
 fi
 echo "Логи: test-server/logs/latest.log, test-server/console.out"
+[[ -n "$BENCH_SUMMARY" ]] && printf '%s\n' "$BENCH_SUMMARY"
 echo
 if [[ $FAIL -eq 0 ]]; then
     echo "${GREEN}${BOLD}ИТОГ: ПРОШЁЛ${RESET}"

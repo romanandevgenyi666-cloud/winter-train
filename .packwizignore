@@ -4,6 +4,7 @@ tools/
 docs/
 scripts/
 test-server/
+perf/
 CLAUDE.md
 README.md
 .gitattributes

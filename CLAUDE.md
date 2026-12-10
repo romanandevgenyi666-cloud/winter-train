@@ -19,6 +19,7 @@
 - `scripts/test-server.sh` — тестовый запуск выделенного сервера
 - `scripts/prism-instance.sh`, `scripts/prism-sync.sh` — инстанс Prism для
   ручной игры (см. «Ручная проверка в Prism»)
+- `perf/history.csv` — история бенчмарков `test-server.sh`; `perf/profiles/` — профили spark (не в git)
 - `tools/` — `packwiz.exe` и `packwiz-installer-bootstrap.jar` (не в git)
 - `test-server/` — тестовый сервер (не в git)
 - `.packwizignore` — что не попадает в сборку (tools/, scripts/, CLAUDE.md…)
@@ -74,15 +75,23 @@
 ```bash
 scripts/test-server.sh                # чистый мир, таймаут 10 минут
 scripts/test-server.sh --keep-world   # не удалять мир
-TEST_SERVER_MEMORY=6G scripts/test-server.sh
+scripts/test-server.sh --no-bench     # без бенчмарка (быстрее)
+TEST_SERVER_MEMORY=6G scripts/test-server.sh   # по умолчанию 8G
 ```
+
+**Бенчмарк** (по умолчанию, на новом мире): сид `BENCH_SEED` (20261210), Chunky
+радиус 500 блоков от спавна + spark profiler только в файл (загрузка в интернет
+заблокирована конфигом spark тестового сервера). Итог — строка в
+`perf/history.csv` (в git), профиль — `perf/profiles/` (не в git). Падение
+чанков/с больше 20 % от прошлого прогона с тем же сидом/радиусом/памятью —
+предупреждение `[!] ПРЕДУПРЕЖДЕНИЕ`. С `--keep-world` бенчмарк пропускается.
 
 Доп. флаги: `--linger СЕК` (сервер работает ещё N секунд после старта),
 `--script ФАЙЛ` (команды в консоль после старта: `cmd`, `wait <таймаут> <regex>`,
 `capture` — как wait с группами M1..M9 для `{M1+16}` в следующих `cmd`, `sleep`).
 Готовые сценарии — `scripts/scenarios/`:
 - `winter-check.txt` + `winter-report.sh` — только снежные деревни, снег на суше;
-- `chunky-1000.txt` — замер прегенерации (результаты в `docs/perf-notes.md`).
+- `chunky-1000.txt` — замер прегенерации, запускать с `--no-bench` (результаты в `docs/perf-notes.md`).
 
 Ограничение: Railways Untold начинает строить пути только при входе игрока —
 на тестовом сервере без игроков его генерацию не видно; проверять в Prism.
