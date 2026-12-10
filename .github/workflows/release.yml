@@ -16,6 +16,11 @@ on:
 permissions:
   contents: write
 
+# два тега подряд не должны двигать ветку release наперегонки
+concurrency:
+  group: release
+  cancel-in-progress: false
+
 jobs:
   build:
     runs-on: ubuntu-latest
