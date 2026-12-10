@@ -9,6 +9,8 @@ perf/
 release/
 CLAUDE.md
 README.md
+CHANGELOG.md
+TESTING.md
 .gitattributes
 .gitignore
 .packwizignore
