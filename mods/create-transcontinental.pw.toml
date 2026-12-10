@@ -1,0 +1,13 @@
+name = "Create: Transcontinental"
+filename = "CreateTranscontinental-neoforge-1.0.0+1.21.1.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/7jTxKiJC/versions/TZ572zOX/CreateTranscontinental-neoforge-1.0.0%2B1.21.1.jar"
+hash-format = "sha512"
+hash = "73a7f8b390bfdb51357e6082c0ea0684e2fa663e2772e9017985fc537c006de5750f8edb991b59d808aab5c9e63690d67ef8223206814762a5ef598b380c58e3"
+
+[update]
+[update.modrinth]
+mod-id = "7jTxKiJC"
+version = "TZ572zOX"
