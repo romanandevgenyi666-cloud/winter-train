@@ -17,6 +17,8 @@
 - `mods/*.pw.toml` — моды (ссылки на Modrinth/CurseForge, не сами jar)
 - `config/`, `kubejs/` — конфиги и скрипты, которые попадают в сборку
 - `scripts/test-server.sh` — тестовый запуск выделенного сервера
+- `scripts/prism-instance.sh`, `scripts/prism-sync.sh` — инстанс Prism для
+  ручной игры (см. «Ручная проверка в Prism»)
 - `tools/` — `packwiz.exe` и `packwiz-installer-bootstrap.jar` (не в git)
 - `test-server/` — тестовый сервер (не в git)
 - `.packwizignore` — что не попадает в сборку (tools/, scripts/, CLAUDE.md…)
@@ -63,6 +65,35 @@ packwiz-installer (через временный `packwiz serve` на порту
 сервер, ждёт `Done (`, останавливает его и проверяет логи: ошибки миксинов,
 недостающие зависимости, клиентские классы на сервере, краш-репорты.
 Код выхода 0 — ПРОШЁЛ, 1 — УПАЛ, 2 — ошибка подготовки.
+
+## Ручная проверка в Prism
+
+Инстанс **Winter Train (dev)** в Prism Launcher
+(`%APPDATA%\PrismLauncher\instances\Winter Train (dev)`): Minecraft и NeoForge
+из `pack.toml`, 10 ГБ памяти, Java 21 (Temurin).
+
+- Перед каждым запуском Prism выполняет pre-launch команду
+  `"C:/Program Files/Git/bin/bash.exe" "<папка репозитория>/scripts/prism-sync.sh"`:
+  она делает `packwiz refresh` и синхронизирует моды инстанса с **локальным**
+  `pack.toml` через packwiz-installer (`-s client`, т.е. клиентские моды тоже).
+  `packwiz serve` для этого **не нужен** — installer читает путь напрямую.
+- Значит: правим сборку → жмём «Играть» в Prism → играем в текущую версию.
+  Коммитить для этого не обязательно. Удалённые из сборки моды installer
+  удаляет и из инстанса; вручную положенные jar не трогает.
+- Если синхронизация не удалась (нет сети, битый `.pw.toml`), запуск игры
+  отменяется — причина в логе Prism (строки `[prism-sync]`).
+- **Сменилась версия NeoForge/Minecraft в pack.toml** → `prism-sync.sh`
+  остановит запуск с подсказкой. Закройте Prism и выполните
+  `scripts/prism-instance.sh` — он обновит инстанс (статистику и прочие
+  настройки Prism сохранит). При открытом Prism скрипт откажется обновлять
+  существующий инстанс: Prism перезаписал бы файлы из памяти.
+- Пересоздать инстанс с нуля: закрыть Prism, удалить папку инстанса,
+  `scripts/prism-instance.sh`. Переменные: `PRISM_DIR`, `PRISM_JAVA`,
+  `PRISM_MEMORY_MB`.
+- Prism тоже сам качает Minecraft/NeoForge/ассеты при первом запуске; если
+  он падает на `resources.download.minecraft.net` («HTTP/2 protocol error»,
+  «Remote host signaled shutdown») — это сеть/CDN Mojang, не сборка: повторить
+  запуск или уменьшить число одновременных загрузок в настройках Prism.
 
 ## Установка packwiz (если tools/ пустая)
 
