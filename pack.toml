@@ -1,0 +1,13 @@
+name = "Winter Train"
+author = "Yevgeniy & friends"
+version = "0.1.0"
+pack-format = "packwiz:1.1.0"
+
+[index]
+file = "index.toml"
+hash-format = "sha256"
+hash = "908153fcf56f633de043ddf967b2935979e83a5f289d88283b5c8257766b4b0b"
+
+[versions]
+minecraft = "1.21.1"
+neoforge = "21.1.268"

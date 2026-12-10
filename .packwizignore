@@ -1,0 +1,9 @@
+# Не включать в сборку (служебные файлы репозитория)
+tools/
+scripts/
+test-server/
+CLAUDE.md
+README.md
+.gitattributes
+.gitignore
+.packwizignore

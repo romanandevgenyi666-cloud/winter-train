@@ -1,0 +1,15 @@
+# Тестовый сервер (ставится scripts/test-server.sh)
+test-server/
+
+# Бинарники инструментов (скачиваются заново)
+tools/*.exe
+tools/*.jar
+
+# Логи
+*.log
+logs/
+crash-reports/
+
+# Прочее
+.DS_Store
+Thumbs.db
