@@ -3,3 +3,6 @@
 *.jar binary
 *.png binary
 *.zip binary
+
+# .bat должен быть с CRLF, иначе cmd.exe ломается на кириллице и метках
+*.bat text eol=crlf

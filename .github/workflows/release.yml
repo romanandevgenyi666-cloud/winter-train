@@ -1,0 +1,127 @@
+# Релиз сборки: при пуше тега v* собирает файлы и выкладывает релиз.
+#   WinterTrain-<версия>.mrpack       — для Modrinth App и других лаунчеров с .mrpack
+#   WinterTrain-Prism-<версия>.zip    — инстанс Prism с автообновлением при запуске
+#   WinterTrain-updater.zip           — обновить-сборку.bat + packwiz-installer-bootstrap.jar
+# Инстанс Prism и updater берут pack.toml из ветки `release`; этот workflow
+# передвигает её на выпущенный тег — друзьям приходят только релизы, не master.
+# Ручной запуск (workflow_dispatch) — только сборка файлов (артефакт), без
+# релиза и без сдвига `release`.
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      RELEASE_BRANCH: release
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version: stable
+          cache: false
+
+      - name: packwiz
+        run: |
+          go install github.com/packwiz/packwiz@latest
+          echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
+
+      - name: Версии из pack.toml
+        id: v
+        run: |
+          get() { sed -n "s/^$1 *= *\"\(.*\)\"/\1/p" pack.toml | head -1; }
+          VERSION="$(get version)"; MC="$(get minecraft)"; NEO="$(get neoforge)"
+          [ -n "$VERSION" ] && [ -n "$MC" ] && [ -n "$NEO" ] || { echo "::error::не прочитать версии из pack.toml"; exit 1; }
+          if [ "$GITHUB_REF_TYPE" = tag ] && [ "$GITHUB_REF_NAME" != "v$VERSION" ]; then
+            echo "::error::тег $GITHUB_REF_NAME, а в pack.toml version = $VERSION"; exit 1
+          fi
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "mc=$MC" >> "$GITHUB_OUTPUT"
+          echo "neo=$NEO" >> "$GITHUB_OUTPUT"
+
+      - name: index.toml актуален
+        run: |
+          packwiz refresh
+          if ! git diff --quiet -- index.toml pack.toml; then
+            git --no-pager diff --stat -- index.toml pack.toml
+            echo "::error::index.toml устарел — выполните packwiz refresh и закоммитьте"; exit 1
+          fi
+
+      - name: Сборка файлов
+        env:
+          VERSION: ${{ steps.v.outputs.version }}
+          MC: ${{ steps.v.outputs.mc }}
+          NEO: ${{ steps.v.outputs.neo }}
+        run: |
+          PACK_URL="https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/${RELEASE_BRANCH}/pack.toml"
+          mkdir -p dist build
+          packwiz modrinth export -o "dist/WinterTrain-${VERSION}.mrpack"
+          curl -fsSL --retry 3 -o build/packwiz-installer-bootstrap.jar \
+            https://github.com/packwiz/packwiz-installer-bootstrap/releases/latest/download/packwiz-installer-bootstrap.jar
+          # zip через Python: имена в UTF-8 с флагом (кириллица в Проводнике)
+          python3 - "$PACK_URL" "$VERSION" "$MC" "$NEO" <<'PY'
+          import sys, zipfile
+          url, ver, mc, neo = sys.argv[1:]
+          sub = lambda s: (s.replace("@PACK_URL@", url).replace("@MC_VERSION@", mc)
+                            .replace("@NEOFORGE_VERSION@", neo))
+          def text(p):
+              with open(p, "rb") as f:
+                  return sub(f.read().decode("utf-8")).encode("utf-8")
+          jar = open("build/packwiz-installer-bootstrap.jar", "rb").read()
+          z = zipfile.ZIP_DEFLATED
+          with zipfile.ZipFile(f"dist/WinterTrain-Prism-{ver}.zip", "w", z) as zf:
+              zf.writestr("instance.cfg", text("release/prism/instance.cfg"))
+              zf.writestr("mmc-pack.json", text("release/prism/mmc-pack.json"))
+              zf.writestr("minecraft/packwiz-installer-bootstrap.jar", jar)
+          bat = "обновить-сборку.bat"
+          with zipfile.ZipFile("dist/WinterTrain-updater.zip", "w", z) as zf:
+              zf.writestr(bat, text(f"release/updater/{bat}"))
+              zf.writestr("packwiz-installer-bootstrap.jar", jar)
+          PY
+          for f in dist/*.zip; do echo "== $f"; unzip -l "$f"; done
+          unzip -p "dist/WinterTrain-Prism-${VERSION}.zip" instance.cfg | grep PreLaunchCommand
+          if { unzip -p "dist/WinterTrain-Prism-${VERSION}.zip" instance.cfg mmc-pack.json;
+               unzip -p dist/WinterTrain-updater.zip '*.bat'; } | grep -q '@[A-Z_]\+@'; then
+            echo "::error::не подставлен шаблон @...@"; exit 1
+          fi
+          ls -la dist
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: winter-train-${{ steps.v.outputs.version }}
+          path: dist/
+
+      - name: Ветка release → тег
+        if: github.ref_type == 'tag'
+        run: git push --force origin "HEAD:refs/heads/${RELEASE_BRANCH}"
+
+      - name: Релиз
+        if: github.ref_type == 'tag'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.v.outputs.version }}
+        run: |
+          PREV="$(git describe --tags --abbrev=0 "${GITHUB_REF_NAME}^" 2>/dev/null || true)"
+          {
+            echo "Minecraft ${{ steps.v.outputs.mc }}, NeoForge ${{ steps.v.outputs.neo }}. Как установить — README."
+            echo
+            echo "| Файл | Для чего |"
+            echo "|---|---|"
+            echo "| \`WinterTrain-Prism-${VERSION}.zip\` | Prism Launcher (рекомендуется): импорт, сборка обновляется сама при каждом запуске |"
+            echo "| \`WinterTrain-${VERSION}.mrpack\` | Modrinth App и другие лаунчеры с .mrpack (обновление — новый .mrpack) |"
+            echo "| \`WinterTrain-updater.zip\` | Любой другой лаунчер: \`обновить-сборку.bat\` в папке игры |"
+            echo
+            echo "### Изменения"
+            if [ -n "$PREV" ]; then git log --format='- %s' "$PREV..HEAD"; else echo "- Первый выпуск"; fi
+          } > notes.md
+          gh release create "$GITHUB_REF_NAME" dist/* --title "Winter Train ${VERSION}" --notes-file notes.md

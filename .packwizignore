@@ -5,6 +5,8 @@ docs/
 scripts/
 test-server/
 perf/
+.github/
+release/
 CLAUDE.md
 README.md
 .gitattributes

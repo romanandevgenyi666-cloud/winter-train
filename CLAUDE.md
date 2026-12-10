@@ -23,6 +23,8 @@
 - `tools/` — `packwiz.exe` и `packwiz-installer-bootstrap.jar` (не в git)
 - `test-server/` — тестовый сервер (не в git)
 - `.packwizignore` — что не попадает в сборку (tools/, scripts/, CLAUDE.md…)
+- `README.md` — для игроков (установка, обновление); `release/` — шаблоны инстанса
+  Prism и `обновить-сборку.bat`; `.github/workflows/release.yml` — сборка релиза
 
 ## Правила
 
@@ -130,6 +132,34 @@ packwiz-installer (через временный `packwiz serve` на порту
   он падает на `resources.download.minecraft.net` («HTTP/2 protocol error»,
   «Remote host signaled shutdown») — это сеть/CDN Mojang, не сборка: повторить
   запуск или уменьшить число одновременных загрузок в настройках Prism.
+
+## Релизы
+
+Репозиторий: https://github.com/romanandevgenyi666-cloud/winter-train (публичный —
+никаких локальных путей, секретов, логов и миров в коммитах).
+
+Игроки получают **только релизы**: инстанс Prism и `обновить-сборку.bat` берут
+`pack.toml` из ветки **`release`**, а её передвигает Actions при выпуске тега.
+Пуш в `master` до друзей не доходит.
+
+Как выпустить новую версию:
+
+1. Изменения в `master` закоммичены, `pack-tester` — ПРОШЁЛ.
+2. Поднять `version` в `pack.toml` (`0.1.0` → `0.1.1` — правки конфигов и
+   модов без нового мира; `0.2.0` — нужен новый мир или крупная пачка модов),
+   `./tools/packwiz.exe refresh`, коммит «Версия X.Y.Z».
+3. `git push origin master && git tag vX.Y.Z && git push origin vX.Y.Z`.
+4. Actions (`Release`) проверит, что тег = `version` и `index.toml` актуален,
+   соберёт `WinterTrain-X.Y.Z.mrpack`, `WinterTrain-Prism-X.Y.Z.zip`,
+   `WinterTrain-updater.zip`, передвинет `release` на тег и создаст релиз со
+   списком коммитов. Следить: `gh run watch` / `gh release view vX.Y.Z`.
+5. Если нужен новый мир — написать об этом в описании релиза
+   (`gh release edit vX.Y.Z --notes-file ...`) и друзьям.
+
+Проверить сборку файлов без релиза: `gh workflow run Release` (только
+артефакт, `release` не трогает). Откатить друзей на прошлую версию:
+`git push --force origin vX.Y.Z^{commit}:refs/heads/release`.
+`gh` в Git Bash: `"/c/Program Files/GitHub CLI/gh.exe"` (если не в PATH).
 
 ## Установка packwiz (если tools/ пустая)
 
